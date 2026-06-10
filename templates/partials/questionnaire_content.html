@@ -1,0 +1,51 @@
+{% from "partials/question_renderer.html" import render_question %}
+
+<form id="q-form" {% if is_static %}onsubmit="handleQuestionnaireSubmit(event)"{% else %}method="POST" action="/questionnaire"{% endif %} class="lab-form">
+  
+  {% if is_static %}
+    {% for sec in all_sections %}
+      {% set sec_loop = loop %}
+      <div class="lab-static-section {% if not loop.first %}hidden-view{% endif %}" id="static-section-{{ sec_loop.index0 }}">
+        <div class="lab-header">
+          <span class="lab-subtitle">פרק {{ sec_loop.index }} מתוך {{ total_sections }}: {{ sec['name'] }}</span>
+          <span class="lab-progress">פרק {{ sec_loop.index }} מתוך {{ total_sections }}</span>
+        </div>
+        <div class="lab-questions-list">
+          {% for q in sec['questions'] %}
+            {{ render_question(q, sec_loop.index, loop.index) }}
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="lab-header">
+      <span class="lab-subtitle">פרק {{ section_index }} מתוך {{ total_sections }}: {{ section['name'] }}</span>
+      <span class="lab-progress">פרק {{ section_index }} מתוך {{ total_sections }}</span>
+    </div>
+    <div class="lab-questions-list">
+      {% for q in section['questions'] %}
+        {{ render_question(q, section_index, loop.index) }}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="lab-footer">
+    <div class="lab-button-row">
+      {% if is_static %}
+        <button type="button" id="static-back-btn" class="lab-btn lab-btn-secondary" onclick="prevSection()" style="display: none;">חזור</button>
+        <button type="submit" class="lab-btn">המשך</button>
+        <a href="/skip_questionnaire" class="lab-btn lab-btn-secondary" id="skip-btn-q" style="margin-right: auto;">דלג על השאלון</a>
+      {% else %}
+        {% if section_index > 1 %}
+          <button type="submit" name="submit_action" value="back" class="lab-btn lab-btn-secondary" id="q-back-btn">חזור</button>
+        {% endif %}
+        <button type="submit" name="submit_action" value="next" class="lab-btn">המשך</button>
+        <a href="/skip_questionnaire" class="lab-btn lab-btn-secondary" id="skip-btn-q" style="margin-right: auto;">דלג על השאלון</a>
+      {% endif %}
+    </div>
+    <p class="lab-note">
+      לאחר השאלון תצפה ב-<span class="total-images-placeholder">{{ total_images|default(34) }}</span> תמונות עם מידע ממשקפי ה-AR
+    </p>
+  </div>
+
+</form>

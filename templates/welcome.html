@@ -3,27 +3,5 @@
 {% block body_class %}lab-theme{% endblock %}
 
 {% block body %}
-<div class="lab-container">
-  <h1>מחקר חווית משקפי מציאות רבודה</h1>
-  
-  <p>
-    ברוך הבא למחקר חווית המשתמש של משקפי ה-AR.<br>
-    המחקר כולל שאלון קצר ואז צפייה בתמונות עם הצגת מידע.
-  </p>
-
-  <ul class="lab-details">
-    <li>משך המחקר: כ-15 דקות</li>
-    <li>תוכן: 34 תמונות</li>
-    <li>פרטיות: אנונימי לחלוטין</li>
-  </ul>
-
-  <div class="lab-actions">
-    <a href="/questionnaire" class="lab-btn" id="start-btn">התחל מחקר</a>
-    <a href="/skip_questionnaire" class="lab-btn lab-btn-secondary" id="skip-btn" style="margin-right: 10px;">דלג על השאלון</a>
-  </div>
-
-  <p class="lab-note">
-    השתתפותך בלתי אפשרית מבלי הסכמתך. תוכל להפסיק בכל עת.
-  </p>
-</div>
+{% include "partials/welcome_content.html" %}
 {% endblock %}

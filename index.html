@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,203 +9,3444 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="static/style.css">
   
-  <!-- Three.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  
-  <style>
-    .hidden-view { display: none !important; }
-  </style>
-</head>
-<body class="lab-theme">
+<style>
+  .hidden-view { display: none !important; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
+</head>
+
+<body class="lab-theme">
+  
   <!-- ── 1. WELCOME SCREEN ── -->
   <div id="welcome-screen" class="lab-container">
-    <h1>מחקר חווית משקפי מציאות רבודה</h1>
-    <p>
-      ברוך הבא למחקר חווית המשתמש של משקפי ה-AR.<br>
-      המחקר כולל שאלון קצר ואז צפייה בתמונות עם הצגת מידע.
-    </p>
-    <ul class="lab-details">
-      <li>משך המחקר: כ-15 דקות</li>
-      <li>תוכן: <span class="total-images-placeholder">34</span> תמונות</li>
-      <li>פרטיות: אנונימי לחלוטין</li>
-    </ul>
-    <div class="lab-actions">
-      <button class="lab-btn" onclick="startStudy()">התחל מחקר</button>
-      <button class="lab-btn lab-btn-secondary" onclick="skipToAR()" style="margin-right: 10px;">דלג על השאלון</button>
-    </div>
-    <p class="lab-note">
-      השתתפותך בלתי אפשרית מבלי הסכמתך. תוכל להפסיק בכל עת.
-    </p>
+    <div class="lab-container">
+  <h1>מחקר חווית משקפי מציאות רבודה</h1>
+  
+  <p>
+    ברוך הבא למחקר חווית המשתמש של משקפי ה-AR.<br>
+    המחקר כולל שאלון קצר ואז צפייה בתמונות עם הצגת מידע.
+  </p>
+
+  <ul class="lab-details">
+    <li>משך המחקר: כ-15 דקות</li>
+    <li>תוכן: <span class="total-images-placeholder">34</span> תמונות</li>
+    <li>פרטיות: אנונימי לחלוטין</li>
+  </ul>
+
+  <div class="lab-actions">
+    <a href="/questionnaire" class="lab-btn" id="start-btn">התחל מחקר</a>
+    <a href="/skip_questionnaire" class="lab-btn lab-btn-secondary" id="skip-btn" style="margin-right: 10px;">דלג על השאלון</a>
+  </div>
+
+  <p class="lab-note">
+    השתתפותך בלתי אפשרית מבלי הסכמתך. תוכל להפסיק בכל עת.
+  </p>
+</div>
   </div>
 
   <!-- ── 2. QUESTIONNAIRE SCREEN ── -->
   <div id="questionnaire-screen" class="lab-container hidden-view">
-    <div class="lab-header">
-      <span class="lab-subtitle" id="q-section-title">פרק 1 מתוך 6</span>
-      <span class="lab-progress" id="q-progress-label">פרק 1 מתוך 6</span>
-    </div>
-    <form id="q-form" onsubmit="handleQuestionnaireSubmit(event)" class="lab-form">
-      <div class="lab-questions-list" id="q-questions-container">
-        <!-- Rendered dynamically by JS -->
-      </div>
-      <div class="lab-footer">
-        <div class="lab-button-row">
-          <button type="button" id="q-back-btn" onclick="prevSection()" class="lab-btn lab-btn-secondary">חזור</button>
-          <button type="submit" class="lab-btn">המשך</button>
-          <button type="button" class="lab-btn lab-btn-secondary" onclick="skipToAR()" style="margin-right: auto;">דלג על השאלון</button>
+    
+
+<form id="q-form" onsubmit="handleQuestionnaireSubmit(event)" class="lab-form">
+  
+  
+    
+      
+      <div class="lab-static-section " id="static-section-0">
+        <div class="lab-header">
+          <span class="lab-subtitle">פרק 1 מתוך 6: פרטים אישיים בדמוגרפיה</span>
+          <span class="lab-progress">פרק 1 מתוך 6</span>
         </div>
-        <p class="lab-note">
-          לאחר השאלון תצפה ב-<span class="total-images-placeholder">34</span> תמונות עם מידע ממשקפי ה-AR
-        </p>
+        <div class="lab-questions-list">
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.1</div>
+  <h2 class="lab-question-text">גיל</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="number" id="age" name="age" class="lab-input" placeholder="הקלד מספר..."
+      min="0" max="300" dir="ltr">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.2</div>
+  <h2 class="lab-question-text">זכר/נקבה</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="gender" value="זכר">
+      <span>זכר</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="gender" value="נקבה">
+      <span>נקבה</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.3</div>
+  <h2 class="lab-question-text">גובה</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="number" id="height" name="height" class="lab-input" placeholder="הקלד מספר..."
+      min="0" max="300" dir="ltr">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.4</div>
+  <h2 class="lab-question-text">משקל</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="number" id="weight" name="weight" class="lab-input" placeholder="הקלד מספר..."
+      min="0" max="300" dir="ltr">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.5</div>
+  <h2 class="lab-question-text">BMI (אם ידוע)</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="number" id="bmi" name="bmi" class="lab-input" placeholder="הקלד מספר..."
+      min="0" max="300" dir="ltr">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.6</div>
+  <h2 class="lab-question-text">סטטוס משפחתי</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="text" id="marital_status" name="marital_status" class="lab-input" placeholder="הקלד תשובה...">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.7</div>
+  <h2 class="lab-question-text">מספר ילדים</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="number" id="children_count" name="children_count" class="lab-input" placeholder="הקלד מספר..."
+      min="0" max="300" dir="ltr">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.8</div>
+  <h2 class="lab-question-text">תחום עיסוק</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="text" id="occupation" name="occupation" class="lab-input" placeholder="הקלד תשובה...">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.9</div>
+  <h2 class="lab-question-text">רמת השכלה</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="text" id="education" name="education" class="lab-input" placeholder="הקלד תשובה...">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 1.10</div>
+  <h2 class="lab-question-text">ארץ לידה</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="text" id="birth_country" name="birth_country" class="lab-input" placeholder="הקלד תשובה...">
+  </div>
+
+  
+
+</div>
+
+          
+        </div>
       </div>
-    </form>
+    
+      
+      <div class="lab-static-section hidden-view" id="static-section-1">
+        <div class="lab-header">
+          <span class="lab-subtitle">פרק 2 מתוך 6: מצב בריאותי</span>
+          <span class="lab-progress">פרק 2 מתוך 6</span>
+        </div>
+        <div class="lab-questions-list">
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 2.1</div>
+  <h2 class="lab-question-text">בריא בדרך כלל? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="generally_healthy" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="generally_healthy" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 2.2</div>
+  <h2 class="lab-question-text">מחלות:</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="text" id="diseases" name="diseases" class="lab-input" placeholder="הקלד תשובה...">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 2.3</div>
+  <h2 class="lab-question-text">אושפזת בשנים האחרונות? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="hospitalized_recently" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="hospitalized_recently" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper lab-conditional-wrapper"
+     
+       
+       data-condition-field="hospitalized_recently"
+       data-condition-value="כן"
+     >
+  
+  <div class="lab-question-num">שאלה 2.4</div>
+  <h2 class="lab-question-text">אם כן האם בשנתיים האחרונות? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="hospitalized_2_years" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="hospitalized_2_years" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 2.5</div>
+  <h2 class="lab-question-text">האם אתה נוטל תרופות קבועות? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="regular_meds" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="regular_meds" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper lab-conditional-wrapper"
+     
+       
+       data-condition-field="regular_meds"
+       data-condition-value="כן"
+     >
+  
+  <div class="lab-question-num">שאלה 2.6</div>
+  <h2 class="lab-question-text">אם כן איזה?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="text" id="regular_meds_details" name="regular_meds_details" class="lab-input" placeholder="הקלד תשובה...">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 2.7</div>
+  <h2 class="lab-question-text">רגישויות:</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="חלב פרה">
+      <span>חלב פרה</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="ביצים">
+      <span>ביצים</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="בוטנים">
+      <span>בוטנים</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="אגוזי עץ (שקדים, אגוזי מלך, קשיו, פיסטוק וכו')">
+      <span>אגוזי עץ (שקדים, אגוזי מלך, קשיו, פיסטוק וכו')</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="סויה">
+      <span>סויה</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="חיטה">
+      <span>חיטה</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="דגים">
+      <span>דגים</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="רכיכות וסרטנים (שרימפס, לובסטר, סרטן וכו')">
+      <span>רכיכות וסרטנים (שרימפס, לובסטר, סרטן וכו')</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="שומשום">
+      <span>שומשום</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="sensitivities" value="אחר:">
+      <span>אחר:</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 2.8</div>
+  <h2 class="lab-question-text">אלרגיות:</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="לקטוז">
+      <span>לקטוז</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="גלוטן">
+      <span>גלוטן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="פרוקטוז (סוכר פירות)">
+      <span>פרוקטוז (סוכר פירות)</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="FODMAPs">
+      <span>FODMAPs</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="היסטמין">
+      <span>היסטמין</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="קפאין">
+      <span>קפאין</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="אלכוהול">
+      <span>אלכוהול</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="סולפיטים">
+      <span>סולפיטים</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="allergies" value="אחר:">
+      <span>אחר:</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 2.9</div>
+  <h2 class="lab-question-text">אלרגיות סביבתיות</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="environmental_allergies" value="אבק הבית וקרדית האבק">
+      <span>אבק הבית וקרדית האבק</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="environmental_allergies" value="אבקנים (פולן)">
+      <span>אבקנים (פולן)</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="environmental_allergies" value="פרוות בעלי חיים">
+      <span>פרוות בעלי חיים</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="environmental_allergies" value="עובש">
+      <span>עובש</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="environmental_allergies" value="עקיצות חרקים">
+      <span>עקיצות חרקים</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="environmental_allergies" value="אחר:">
+      <span>אחר:</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 2.10</div>
+  <h2 class="lab-question-text">האם אתה סובל מצרבות?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="heartburn" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="heartburn" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+        </div>
+      </div>
+    
+      
+      <div class="lab-static-section hidden-view" id="static-section-2">
+        <div class="lab-header">
+          <span class="lab-subtitle">פרק 3 מתוך 6: אורח חיים</span>
+          <span class="lab-progress">פרק 3 מתוך 6</span>
+        </div>
+        <div class="lab-questions-list">
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 3.1</div>
+  <h2 class="lab-question-text">רמת הפעילות הגופנית:</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="activity_level" value="יושבני / ללא פעילות גופנית">
+      <span>יושבני / ללא פעילות גופנית</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="activity_level" value="פעילות קלה">
+      <span>פעילות קלה</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="activity_level" value="פעילות בינונית">
+      <span>פעילות בינונית</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="activity_level" value="פעילות גבוהה / אינטנסיבית">
+      <span>פעילות גבוהה / אינטנסיבית</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 3.2</div>
+  <h2 class="lab-question-text">כמה פעמים בשבוע אתה עושה כושר?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="workout_frequency" value="בכלל לא">
+      <span>בכלל לא</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="workout_frequency" value="פעם אחת">
+      <span>פעם אחת</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="workout_frequency" value="2-3">
+      <span>2-3</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="workout_frequency" value="4-5">
+      <span>4-5</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="workout_frequency" value="6 ומעלה">
+      <span>6 ומעלה</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 3.3</div>
+  <h2 class="lab-question-text">כמה שעות שינה אתה ישן ביום?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="sleep_hours" value="פחות מ-5">
+      <span>פחות מ-5</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="sleep_hours" value="5-6">
+      <span>5-6</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="sleep_hours" value="7-8">
+      <span>7-8</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="sleep_hours" value="8 ומעלה">
+      <span>8 ומעלה</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 3.4</div>
+  <h2 class="lab-question-text">דרג מ1 עד 5 את איכות השינה שלך</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-scale">
+    
+    
+    <div class="lab-scale-options">
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="sleep_quality" value="1">
+        <span class="lab-scale-val">1</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="sleep_quality" value="2">
+        <span class="lab-scale-val">2</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="sleep_quality" value="3">
+        <span class="lab-scale-val">3</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="sleep_quality" value="4">
+        <span class="lab-scale-val">4</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="sleep_quality" value="5">
+        <span class="lab-scale-val">5</span>
+      </label>
+      
+    </div>
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 3.5</div>
+  <h2 class="lab-question-text">האם אתה משתמש באחד מהחומרים הבאים?</h2>
+
+  <!-- Render input based on type -->
+  
+  <table class="lab-matrix-table">
+    <thead>
+      <tr>
+        <th></th>
+        
+        
+        <th>אף פעם</th>
+        
+        <th>בעבר</th>
+        
+        <th>לעיתים רחוקות</th>
+        
+        <th>באופן שבועי</th>
+        
+        <th>באופן יומי</th>
+        
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אלכוהול</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_usage_0" value="אף פעם">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_0" value="בעבר">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_0" value="לעיתים רחוקות">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_0" value="באופן שבועי">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_0" value="באופן יומי">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">ניקוטין / סיגריות / סיגריה אלקטרונית</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_usage_1" value="אף פעם">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_1" value="בעבר">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_1" value="לעיתים רחוקות">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_1" value="באופן שבועי">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_1" value="באופן יומי">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">קנאביס / מריחואנה</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_usage_2" value="אף פעם">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_2" value="בעבר">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_2" value="לעיתים רחוקות">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_2" value="באופן שבועי">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_2" value="באופן יומי">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">חומרים פסיכואקטיביים אחרים</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_usage_3" value="אף פעם">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_3" value="בעבר">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_3" value="לעיתים רחוקות">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_3" value="באופן שבועי">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_3" value="באופן יומי">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">תרופות המשפיעות על תיאבון או משקל</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_usage_4" value="אף פעם">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_4" value="בעבר">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_4" value="לעיתים רחוקות">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_4" value="באופן שבועי">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_usage_4" value="באופן יומי">
+        </td>
+        
+        
+      </tr>
+      
+    </tbody>
+  </table>
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 3.6</div>
+  <h2 class="lab-question-text">אם ענית כן על השאלות 1-5 האם השימוש היה בשנתיים האחרונות?</h2>
+
+  <!-- Render input based on type -->
+  
+  <table class="lab-matrix-table">
+    <thead>
+      <tr>
+        <th></th>
+        
+        
+        <th>כן</th>
+        
+        <th>לא</th>
+        
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אלכוהול (בשנתיים האחרונות?)</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_0" value="כן">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_0" value="לא">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">ניקוטין (בשנתיים האחרונות?)</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_1" value="כן">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_1" value="לא">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">קנאביס (בשנתיים האחרונות?)</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_2" value="כן">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_2" value="לא">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">חומרים פסיכואקטיביים אחרים (בשנתיים האחרונות?)</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_3" value="כן">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_3" value="לא">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">תרופות משפיעות על תיאבון או משקל (בשנתיים האחרונות?)</td>
+        
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_4" value="כן">
+        </td>
+        
+        <td>
+          <input type="radio" name="substances_recent_2_years_4" value="לא">
+        </td>
+        
+        
+      </tr>
+      
+    </tbody>
+  </table>
+  
+
+</div>
+
+          
+        </div>
+      </div>
+    
+      
+      <div class="lab-static-section hidden-view" id="static-section-3">
+        <div class="lab-header">
+          <span class="lab-subtitle">פרק 4 מתוך 6: אכילה</span>
+          <span class="lab-progress">פרק 4 מתוך 6</span>
+        </div>
+        <div class="lab-questions-list">
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.1</div>
+  <h2 class="lab-question-text">כמה ארוחות ביום אתה אוכל?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="meals_per_day" value="1 ביום">
+      <span>1 ביום</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="meals_per_day" value="2 ביום">
+      <span>2 ביום</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="meals_per_day" value="3 ביום">
+      <span>3 ביום</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="meals_per_day" value="4 ומעלה">
+      <span>4 ומעלה</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.2</div>
+  <h2 class="lab-question-text">באילו שעות אתה בדרך כלל אוכל?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="eating_times" value="בוקר">
+      <span>בוקר</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="eating_times" value="צהרים">
+      <span>צהרים</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="eating_times" value="ערב">
+      <span>ערב</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="eating_times" value="לילה">
+      <span>לילה</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.3</div>
+  <h2 class="lab-question-text">האם אתה נוטה לאכול בלילה? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="night_eating" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="night_eating" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.4</div>
+  <h2 class="lab-question-text">האם אתה נוטה לנשנש בין ארוחות? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="snacking" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="snacking" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.5</div>
+  <h2 class="lab-question-text">האם אתה צורך קפה/קפאין? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="caffeine_consumption" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="caffeine_consumption" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper lab-conditional-wrapper"
+     
+       
+       data-condition-field="caffeine_consumption"
+       data-condition-value="כן"
+     >
+  
+  <div class="lab-question-num">שאלה 4.6</div>
+  <h2 class="lab-question-text">אם כן כמה פעמים בשבוע?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="caffeine_frequency" value="1-4">
+      <span>1-4</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="caffeine_frequency" value="פעם ביום">
+      <span>פעם ביום</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="caffeine_frequency" value="פעמיים ביום">
+      <span>פעמיים ביום</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="caffeine_frequency" value="3 פעמים ביום ומעלה">
+      <span>3 פעמים ביום ומעלה</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.7</div>
+  <h2 class="lab-question-text">אורח אכילה:</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="diet_type" value="אוכל כל">
+      <span>אוכל כל</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="diet_type" value="פסקטריין (אוכל דגים)">
+      <span>פסקטריין (אוכל דגים)</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="diet_type" value="צמחוני">
+      <span>צמחוני</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="diet_type" value="טבעוני">
+      <span>טבעוני</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="diet_type" value="אחר:">
+      <span>אחר:</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.8</div>
+  <h2 class="lab-question-text">האם אתה בדיאטה מסוימת? (ניתן לענות על יותר מאחד)</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="specific_diet" value="קיטו">
+      <span>קיטו</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="specific_diet" value="פליאו">
+      <span>פליאו</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="specific_diet" value="ספירת קלוריות">
+      <span>ספירת קלוריות</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="specific_diet" value="צום לסירוגין">
+      <span>צום לסירוגין</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="specific_diet" value="אחר:">
+      <span>אחר:</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.9</div>
+  <h2 class="lab-question-text">כמה דיאטות ניסית בעבר?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="past_diets_count" value="0">
+      <span>0</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="past_diets_count" value="1">
+      <span>1</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="past_diets_count" value="2-3">
+      <span>2-3</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="past_diets_count" value="4 ומעלה">
+      <span>4 ומעלה</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.10</div>
+  <h2 class="lab-question-text">האם הצלחת להתמיד בהן? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="diet_adherence" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="diet_adherence" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.11</div>
+  <h2 class="lab-question-text">כמה פעמים אתה נוהג לאכול בחוץ בשבוע:</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="eating_out_frequency" value="0">
+      <span>0</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="eating_out_frequency" value="1-2">
+      <span>1-2</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="eating_out_frequency" value="3-4">
+      <span>3-4</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="eating_out_frequency" value="5 ומעלה">
+      <span>5 ומעלה</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.12</div>
+  <h2 class="lab-question-text">כמה זמן ביום אתה צורך תוכן ברשתות חברתיות?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-input-group">
+    <input type="text" id="social_media_time" name="social_media_time" class="lab-input" placeholder="הקלד תשובה...">
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.13</div>
+  <h2 class="lab-question-text">האם סרטוני אוכל משפיעים על החשק שלך לאכול? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="food_videos_effect" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="food_videos_effect" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper lab-conditional-wrapper"
+     
+       
+       data-condition-field="food_videos_effect"
+       data-condition-value="כן"
+     >
+  
+  <div class="lab-question-num">שאלה 4.14</div>
+  <h2 class="lab-question-text">דרג מ-1 עד 5</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-scale">
+    
+    
+    <div class="lab-scale-options">
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="food_videos_effect_rating" value="1">
+        <span class="lab-scale-val">1</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="food_videos_effect_rating" value="2">
+        <span class="lab-scale-val">2</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="food_videos_effect_rating" value="3">
+        <span class="lab-scale-val">3</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="food_videos_effect_rating" value="4">
+        <span class="lab-scale-val">4</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="food_videos_effect_rating" value="5">
+        <span class="lab-scale-val">5</span>
+      </label>
+      
+    </div>
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.15</div>
+  <h2 class="lab-question-text">כמה אתה אוהב את סוגי המזון הבאים:</h2>
+
+  <!-- Render input based on type -->
+  
+  <table class="lab-matrix-table">
+    <thead>
+      <tr>
+        <th></th>
+        
+        
+        
+        
+        <th>1</th>
+        
+        <th>2</th>
+        
+        <th>3</th>
+        
+        <th>4</th>
+        
+        <th>5</th>
+        
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">מזון מהיר</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_0" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_0" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_0" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_0" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_0" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אוכל חריף</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_1" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_1" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_1" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_1" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_1" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">שתייה ממותקת</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_2" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_2" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_2" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_2" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_2" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">חטיפים</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_3" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_3" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_3" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_3" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_3" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">ירקות</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_4" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_4" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_4" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_4" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_4" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">פירות</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_5" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_5" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_5" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_5" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_5" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">לחמים ופחמימות</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_6" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_6" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_6" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_6" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_6" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">מתוקים</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_7" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_7" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_7" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_7" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_liking_7" value="5">
+        </td>
+        
+        
+      </tr>
+      
+    </tbody>
+  </table>
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.16</div>
+  <h2 class="lab-question-text">כמה אתה צורך את סוגי המזון הבאים:</h2>
+
+  <!-- Render input based on type -->
+  
+  <table class="lab-matrix-table">
+    <thead>
+      <tr>
+        <th></th>
+        
+        
+        
+        
+        <th>1</th>
+        
+        <th>2</th>
+        
+        <th>3</th>
+        
+        <th>4</th>
+        
+        <th>5</th>
+        
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">מזון מהיר</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_0" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_0" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_0" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_0" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_0" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אוכל חריף</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_1" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_1" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_1" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_1" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_1" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">שתייה ממותקת</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_2" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_2" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_2" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_2" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_2" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">חטיפים</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_3" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_3" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_3" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_3" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_3" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">ירקות</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_4" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_4" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_4" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_4" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_4" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">פירות</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_5" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_5" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_5" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_5" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_5" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">לחמים ופחמימות</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_6" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_6" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_6" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_6" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_6" value="5">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">מתוקים</td>
+        
+        
+        
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_7" value="1">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_7" value="2">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_7" value="3">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_7" value="4">
+        </td>
+        
+        <td>
+          <input type="radio" name="food_preferences_consumption_7" value="5">
+        </td>
+        
+        
+      </tr>
+      
+    </tbody>
+  </table>
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.17</div>
+  <h2 class="lab-question-text">עד כמה חשוב לך לאכול בריא?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-scale">
+    
+    
+    <div class="lab-scale-options">
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="healthy_eating_importance" value="1">
+        <span class="lab-scale-val">1</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="healthy_eating_importance" value="2">
+        <span class="lab-scale-val">2</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="healthy_eating_importance" value="3">
+        <span class="lab-scale-val">3</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="healthy_eating_importance" value="4">
+        <span class="lab-scale-val">4</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="healthy_eating_importance" value="5">
+        <span class="lab-scale-val">5</span>
+      </label>
+      
+    </div>
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.18</div>
+  <h2 class="lab-question-text">עד כמה קשה לך לעמוד בפיתויים?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-scale">
+    
+    
+    <div class="lab-scale-options">
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="temptation_resistance_difficulty" value="1">
+        <span class="lab-scale-val">1</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="temptation_resistance_difficulty" value="2">
+        <span class="lab-scale-val">2</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="temptation_resistance_difficulty" value="3">
+        <span class="lab-scale-val">3</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="temptation_resistance_difficulty" value="4">
+        <span class="lab-scale-val">4</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="temptation_resistance_difficulty" value="5">
+        <span class="lab-scale-val">5</span>
+      </label>
+      
+    </div>
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.19</div>
+  <h2 class="lab-question-text">עד כמה אתה מתחרט לאחר אכילה לא בריאה?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-scale">
+    
+    
+    <div class="lab-scale-options">
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="regret_unhealthy_eating" value="1">
+        <span class="lab-scale-val">1</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="regret_unhealthy_eating" value="2">
+        <span class="lab-scale-val">2</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="regret_unhealthy_eating" value="3">
+        <span class="lab-scale-val">3</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="regret_unhealthy_eating" value="4">
+        <span class="lab-scale-val">4</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="regret_unhealthy_eating" value="5">
+        <span class="lab-scale-val">5</span>
+      </label>
+      
+    </div>
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.20</div>
+  <h2 class="lab-question-text">האם אתה עוקב אחרי קלוריות?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="calorie_tracking" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="calorie_tracking" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.21</div>
+  <h2 class="lab-question-text">סמן את כל המטרות התזונתיות שלך</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="ירידה במשקל">
+      <span>ירידה במשקל</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="עלייה במשקל">
+      <span>עלייה במשקל</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="שמירה על המשקל">
+      <span>שמירה על המשקל</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="אכילה בריאה יותר">
+      <span>אכילה בריאה יותר</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="העלאת מסה">
+      <span>העלאת מסה</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="שיפור אנרגיה">
+      <span>שיפור אנרגיה</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="שמירה על כושר">
+      <span>שמירה על כושר</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="איזון מנטלי">
+      <span>איזון מנטלי</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="checkbox" name="nutritional_goals" value="שיפור ביצועים ספורטיביים">
+      <span>שיפור ביצועים ספורטיביים</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.22</div>
+  <h2 class="lab-question-text">מתי אכלת בפעם האחרונה?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="last_meal_time" value="פחות משעה">
+      <span>פחות משעה</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="last_meal_time" value="1-3 שעות">
+      <span>1-3 שעות</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="last_meal_time" value="3-5 שעות">
+      <span>3-5 שעות</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="last_meal_time" value="יותר מ-5 שעות">
+      <span>יותר מ-5 שעות</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.23</div>
+  <h2 class="lab-question-text">כמה אתה רעב מ-1 עד 10</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-scale">
+    
+    
+    <div class="lab-scale-options">
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="1">
+        <span class="lab-scale-val">1</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="2">
+        <span class="lab-scale-val">2</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="3">
+        <span class="lab-scale-val">3</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="4">
+        <span class="lab-scale-val">4</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="5">
+        <span class="lab-scale-val">5</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="6">
+        <span class="lab-scale-val">6</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="7">
+        <span class="lab-scale-val">7</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="8">
+        <span class="lab-scale-val">8</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="9">
+        <span class="lab-scale-val">9</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="hunger_level" value="10">
+        <span class="lab-scale-val">10</span>
+      </label>
+      
+    </div>
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 4.24</div>
+  <h2 class="lab-question-text">עד כמה אתה מרגיש לחוץ היום מ1 עד 5?</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-scale">
+    
+    
+    <div class="lab-scale-options">
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="stress_level" value="1">
+        <span class="lab-scale-val">1</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="stress_level" value="2">
+        <span class="lab-scale-val">2</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="stress_level" value="3">
+        <span class="lab-scale-val">3</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="stress_level" value="4">
+        <span class="lab-scale-val">4</span>
+      </label>
+      
+      <label class="lab-scale-option">
+        <input type="radio" name="stress_level" value="5">
+        <span class="lab-scale-val">5</span>
+      </label>
+      
+    </div>
+  </div>
+
+  
+
+</div>
+
+          
+        </div>
+      </div>
+    
+      
+      <div class="lab-static-section hidden-view" id="static-section-4">
+        <div class="lab-header">
+          <span class="lab-subtitle">פרק 5 מתוך 6: הרגלים פסיכולוגיים</span>
+          <span class="lab-progress">פרק 5 מתוך 6</span>
+        </div>
+        <div class="lab-questions-list">
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 5.1</div>
+  <h2 class="lab-question-text">דרג את השאלות הבאות:</h2>
+
+  <!-- Render input based on type -->
+  
+  <table class="lab-matrix-table">
+    <thead>
+      <tr>
+        <th></th>
+        
+        
+        <th>מסכים מאוד</th>
+        
+        <th>מסכים</th>
+        
+        <th>ניטרלי</th>
+        
+        <th>לא מסכים</th>
+        
+        <th>בכלל לא מסכים</th>
+        
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני מקבל החלטות אימפולסיביות לגבי אוכל</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_0" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_0" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_0" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_0" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_0" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">קשה לי לדחות סיפוקים</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_1" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_1" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_1" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_1" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_1" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני מתפתה בקלות לאוכל</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_2" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_2" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_2" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_2" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_2" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">דעת אחרים משפיעה על בחירות האוכל שלי</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_3" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_3" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_3" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_3" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_3" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">ביקורות אוכל משפיעות עליי</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_4" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_4" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_4" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_4" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_4" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני מושפע מטרנדים</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_5" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_5" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_5" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_5" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_5" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני בודק ערכים תזונתיים לפני אכילה</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_6" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_6" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_6" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_6" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_6" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני מתכנן מראש מה לאכול</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_7" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_7" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_7" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_7" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_7" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני אוכל רק כשאני רעב</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_8" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_8" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_8" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_8" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_8" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני מרגיש שליטה בהרגלי האכילה שלי</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_9" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_9" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_9" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_9" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_9" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני אוכל ארוחת צהרים בכל יום בשעה קבועה</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_10" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_10" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_10" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_10" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_10" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני אוכל מהר</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_11" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_11" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_11" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_11" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_11" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני אוכל תוך כדי צפייה במסך</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_12" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_12" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_12" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_12" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_12" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">אני אוכל לרוב בחברת אנשים</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_13" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_13" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_13" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_13" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_13" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="lab-matrix-item-label">ריחות משפיעים על בחירת האוכל שלי</td>
+        
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_14" value="מסכים מאוד">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_14" value="מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_14" value="ניטרלי">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_14" value="לא מסכים">
+        </td>
+        
+        <td>
+          <input type="radio" name="behavioral_likert_scale_14" value="בכלל לא מסכים">
+        </td>
+        
+        
+      </tr>
+      
+    </tbody>
+  </table>
+  
+
+</div>
+
+          
+        </div>
+      </div>
+    
+      
+      <div class="lab-static-section hidden-view" id="static-section-5">
+        <div class="lab-header">
+          <span class="lab-subtitle">פרק 6 מתוך 6: מציאות רבודה AR</span>
+          <span class="lab-progress">פרק 6 מתוך 6</span>
+        </div>
+        <div class="lab-questions-list">
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 6.1</div>
+  <h2 class="lab-question-text">האם אתה מרכיב משקפיים? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="wears_glasses" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="wears_glasses" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 6.2</div>
+  <h2 class="lab-question-text">האם התנסית בעבר במשקפי VR (מציאות מדומה)? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="vr_experience" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="vr_experience" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 6.3</div>
+  <h2 class="lab-question-text">האם התנסית בעבר במשקפי AR (מציאות רבודה)? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="ar_experience" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="ar_experience" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 6.4</div>
+  <h2 class="lab-question-text">האם אתה מרגיש בנוח לקבל המלצות בזמן אמת? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="real_time_recommendations" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="real_time_recommendations" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+            
+<div class="lab-question-wrapper "
+     >
+  
+  <div class="lab-question-num">שאלה 6.5</div>
+  <h2 class="lab-question-text">האם היית רוצה מאמן תזונה דיגיטלי? כן/לא</h2>
+
+  <!-- Render input based on type -->
+  
+  <div class="lab-choices">
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="digital_coach_interest" value="כן">
+      <span>כן</span>
+    </label>
+    
+    <label class="lab-choice-option">
+      <input type="radio" name="digital_coach_interest" value="לא">
+      <span>לא</span>
+    </label>
+    
+  </div>
+
+  
+
+</div>
+
+          
+        </div>
+      </div>
+    
+  
+
+  <div class="lab-footer">
+    <div class="lab-button-row">
+      
+        <button type="button" id="static-back-btn" class="lab-btn lab-btn-secondary" onclick="prevSection()" style="display: none;">חזור</button>
+        <button type="submit" class="lab-btn">המשך</button>
+        <a href="/skip_questionnaire" class="lab-btn lab-btn-secondary" id="skip-btn-q" style="margin-right: auto;">דלג על השאלון</a>
+      
+    </div>
+    <p class="lab-note">
+      לאחר השאלון תצפה ב-<span class="total-images-placeholder">34</span> תמונות עם מידע ממשקפי ה-AR
+    </p>
+  </div>
+
+</form>
   </div>
 
   <!-- ── 3. AR VIEW SCREEN ── -->
-  <div id="ar-screen" class="ar-split-screen hide-3d hidden-view" style="direction: ltr;">
-    
-    <!-- LEFT PANEL -->
-    <div class="ar-left-panel">
-      <div class="panel-label">📷 מסך המחשב</div>
-      <img src="" alt="" class="ar-food-img-plain" id="ar-food-img" draggable="false">
+  <div class="ar-split-screen hide-3d hidden-view" id="ar-screen">
 
-      <!-- AR HUD text box -->
-      <div class="glasses-ar-hud" id="ar-hud">
-        <div class="glasses-ar-inner">
-          <div class="glasses-ar-message" id="ar-hud-message" dir="rtl"></div>
-          <div class="glasses-ar-sub" id="ar-hud-sub"></div>
-        </div>
+  <!-- ══════════════════════════════════════════
+       LEFT PANEL — Plain food image (no AR)
+       ══════════════════════════════════════════ -->
+  <div class="ar-left-panel">
+    <div class="panel-label">📷 מסך המחשב</div>
+    <img src="" alt="" class="ar-food-img-plain"
+      id="ar-food-img" draggable="false">
+
+    <!-- AR HUD text box — placed in left panel by default since 3D is off by default -->
+    <div class="glasses-ar-hud" id="ar-hud">
+      <div class="glasses-ar-inner">
+        <div class="glasses-ar-message" id="ar-hud-message" dir="rtl"></div>
+        <div class="glasses-ar-sub" id="ar-hud-sub"></div>
       </div>
-
-      <!-- RESPONSE AREA -->
-      <div class="ar-response-area" id="ar-response-area">
-        <p class="ar-response-prompt" dir="rtl">עד כמה סביר שתזמין מנה זו? (1 = בכלל לא, 9 = מאוד)</p>
-        <div class="ar-response-btns" id="ar-btns-container">
-          <!-- 1-9 buttons rendered dynamically -->
-        </div>
-      </div>
-
-      <!-- End Early -->
-      <button class="btn-end-early" onclick="finishEarly()">
-        ⏹ סיים מוקדם
-      </button>
-
-      <!-- Toggle 3D View -->
-      <button class="btn-toggle-3d off" id="btn-toggle-3d" onclick="toggle3DView()">
-        🕶 תצוגת תלת-ממד: כבויה
-      </button>
-
-      <!-- Progress bar -->
-      <div class="ar-progress-bar-container" aria-label="התקדמות">
-        <div class="ar-progress-bar-fill" id="ar-progress-fill"></div>
-      </div>
-
-      <!-- Transition flash overlay -->
-      <div class="ar-transition" id="ar-transition" aria-hidden="true"></div>
     </div>
 
-    <!-- Divider -->
-    <div class="ar-panel-divider" aria-hidden="true"></div>
-
-    <!-- RIGHT PANEL -->
-    <div class="ar-right-panel" id="ar-right-panel">
-      <div class="panel-label">👓 מבט דרך המשקפיים</div>
-      <canvas id="three-canvas"></canvas>
-      <div class="glasses-overlay">
-        <script>
-          var GLASS_CFG = { x: 200, y: 100, rx: 22, rimWidth: 8, armY: 200, vignette: 0.22 };
-        </script>
-        <svg class="glasses-svg" id="glasses-svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
-        <script>
-          /* Auto-generates the glasses SVG from GLASS_CFG */
-          (function (g) {
-            var W = 800, H = 480;
-            var lx = g.x, ly = g.y;
-            var lw = W - 2 * lx;
-            var lh = H - 2 * ly;
-            var rx = g.rx;
-            var rw = g.rimWidth;
-            var ay = g.armY;
-            var hi = Math.round(rw / 2 + 1);
-
-            document.getElementById("glasses-svg").innerHTML = [
-              "<defs>",
-              '  <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">',
-              '    <stop offset="0%"   stop-color="#c8c8c8"/>',
-              '    <stop offset="30%"  stop-color="#e8e8e8"/>',
-              '    <stop offset="65%"  stop-color="#909090"/>',
-              '    <stop offset="100%" stop-color="#484848"/>',
-              "  </linearGradient>",
-              '  <linearGradient id="templeGrad" x1="0%" y1="0%" x2="100%" y2="0%">',
-              '    <stop offset="0%"   stop-color="#a0a0a0"/>',
-              '    <stop offset="100%" stop-color="#383838"/>',
-              "  </linearGradient>",
-              '  <linearGradient id="stubGrad" x1="100%" y1="0%" x2="0%" y2="0%">',
-              '    <stop offset="0%"   stop-color="#909090"/>',
-              '    <stop offset="100%" stop-color="#303030"/>',
-              "  </linearGradient>",
-              '  <filter id="rimShadow" x="-4%" y="-4%" width="108%" height="108%">',
-              '    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.7)"/>',
-              "  </filter>",
-              '  <filter id="lensGlow" x="-2%" y="-2%" width="104%" height="104%">',
-              '    <feGaussianBlur stdDeviation="2.5" result="blur"/>',
-              '    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>',
-              "  </filter>",
-              '  <mask id="lensMask">',
-              '    <rect width="' + W + '" height="' + H + '" fill="white"/>',
-              '    <rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="black"/>',
-              "  </mask>",
-              "</defs>",
-              '<rect width="' + W + '" height="' + H + '" fill="rgba(0,0,0,' + g.vignette + ')" mask="url(#lensMask)"/>',
-              '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="rgba(60,140,255,0.025)"/>',
-              '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="none" stroke="url(#rimGrad)" stroke-width="' + rw + '" filter="url(#rimShadow)"/>',
-              '<rect x="' + (lx + hi) + '" y="' + (ly + hi) + '" width="' + (lw - 2 * hi) + '" height="' + (lh - 2 * hi) + '" rx="' + Math.max(rx - hi, 0) + '" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>',
-              '<line x1="' + (lx + lw) + '" y1="' + ay + '" x2="' + W + '" y2="' + (ay - 4) + '" stroke="url(#templeGrad)" stroke-width="11" stroke-linecap="round"/>',
-              '<circle cx="' + (lx + lw - 2) + '" cy="' + ay + '" r="5" fill="#999" stroke="#555" stroke-width="1.5"/>',
-              '<line x1="' + lx + '" y1="' + ay + '" x2="0" y2="' + (ay - 4) + '" stroke="url(#stubGrad)" stroke-width="9" stroke-linecap="round"/>',
-              '<circle cx="' + (lx + 2) + '" cy="' + ay + '" r="4" fill="#888" stroke="#444" stroke-width="1.5"/>',
-              '<path d="M' + (lx + 30) + ' ' + (ly + 16) + ' Q' + (lx + 186) + ' ' + (ly + 6) + ' ' + (lx + 346) + ' ' + (ly + 12) + '" stroke="rgba(255,255,255,0.18)" stroke-width="3" fill="none" stroke-linecap="round"/>',
-              '<path d="M' + (lx + Math.round(lw * 0.5)) + ' ' + ly + ' Q' + (lx + Math.round(lw * 0.85)) + ' ' + (ly - 4) + ' ' + (lx + lw) + ' ' + ly + '" stroke="rgba(0,220,255,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#lensGlow)"/>',
-              '<text x="' + (lx + lw - 9) + '" y="' + (ly + 24) + '" font-family="'Orbitron', monospace" font-size="11" fill="rgba(0,210,255,0.85)" text-anchor="end" letter-spacing="1.5">AR ●</text>',
-              _corner(lx + 12, ly + 14, lx + 34, ly + 14, lx + 12, ly + 36),
-              _corner(lx + lw - 12, ly + 14, lx + lw - 34, ly + 14, lx + lw - 12, ly + 36),
-              _corner(lx + 12, ly + lh - 14, lx + 34, ly + lh - 14, lx + 12, ly + lh - 36),
-              _corner(lx + lw - 12, ly + lh - 14, lx + lw - 34, ly + lh - 14, lx + lw - 12, ly + lh - 36),
-              '<text x="' + (W / 2) + '" y="' + (H - 11) + '" font-family="'Orbitron', monospace" font-size="9" fill="rgba(0,180,255,0.35)" text-anchor="middle" letter-spacing="2">DRAG TO ROTATE • SCROLL TO ZOOM</text>',
-            ].join("
-");
-
-            function _corner(ex, ey, ax, ay, bx, by) {
-              return '<path d="M' + ax + ' ' + ay + ' L' + ex + ' ' + ey + ' L' + bx + ' ' + by + '" stroke="rgba(0,200,255,0.45)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-            }
-          })(GLASS_CFG);
-        </script>
+    <!-- ══════════════════════════════════════════
+         RESPONSE AREA — centered at bottom of food image panel (visually on the right)
+         ══════════════════════════════════════════ -->
+    <div class="ar-response-area" id="ar-response-area">
+      <p class="ar-response-prompt" dir="rtl">עד כמה סביר שתזמין מנה זו? (1 = בכלל לא, 9 = מאוד)</p>
+      <div class="ar-response-btns" id="ar-btns-container">
         
-        <!-- AR HUD text box placeholder for Three.js view -->
-        <!-- moved dynamically between panels -->
+          <button class="response-btn btn-scale-val" onclick="recordResponse('1')">
+            <span class="response-label">1</span>
+          </button>
+        
+          <button class="response-btn btn-scale-val" onclick="recordResponse('2')">
+            <span class="response-label">2</span>
+          </button>
+        
+          <button class="response-btn btn-scale-val" onclick="recordResponse('3')">
+            <span class="response-label">3</span>
+          </button>
+        
+          <button class="response-btn btn-scale-val" onclick="recordResponse('4')">
+            <span class="response-label">4</span>
+          </button>
+        
+          <button class="response-btn btn-scale-val" onclick="recordResponse('5')">
+            <span class="response-label">5</span>
+          </button>
+        
+          <button class="response-btn btn-scale-val" onclick="recordResponse('6')">
+            <span class="response-label">6</span>
+          </button>
+        
+          <button class="response-btn btn-scale-val" onclick="recordResponse('7')">
+            <span class="response-label">7</span>
+          </button>
+        
+          <button class="response-btn btn-scale-val" onclick="recordResponse('8')">
+            <span class="response-label">8</span>
+          </button>
+        
+          <button class="response-btn btn-scale-val" onclick="recordResponse('9')">
+            <span class="response-label">9</span>
+          </button>
+        
       </div>
     </div>
 
+    <!-- End Early -->
+    <button class="btn-end-early" id="btn-end-early" onclick="finishEarly()">
+      ⏹ סיים מוקדם
+    </button>
+
+    <!-- Toggle 3D View -->
+    <button class="btn-toggle-3d off" id="btn-toggle-3d" onclick="toggle3DView()">
+      🕶 תצוגת תלת-ממד: כבויה
+    </button>
+
+    <!-- Progress bar -->
+    <div class="ar-progress-bar-container" aria-label="התקדמות">
+      <div class="ar-progress-bar-fill" id="ar-progress-fill" style="width: 0%"></div>
+    </div>
+
+    <!-- Transition flash overlay -->
+    <div class="ar-transition" id="ar-transition" aria-hidden="true"></div>
   </div>
+
+  <!-- Thin glowing divider -->
+  <div class="ar-panel-divider" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════
+       RIGHT PANEL — 3D Desk Scene + Glasses
+       ══════════════════════════════════════════ -->
+  <div class="ar-right-panel" id="ar-right-panel">
+    <div class="panel-label">👓 מבט דרך המשקפיים</div>
+
+    <!-- Three.js renders here -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- ── Single-lens glasses frame overlay ── -->
+    <div class="glasses-overlay">
+
+      <!-- ═══════════════════════════════════════════════════════════
+           GLASSES FRAME CONFIG — only edit numbers inside GLASS_CFG
+           ═══════════════════════════════════════════════════════════
+           x / y     : inset of the lens from each panel edge (px in 800×480 space)
+           rx        : corner radius of the lens
+           rimWidth  : thickness of the metallic rim
+           armY      : vertical centre of the temple arm & bridge stub (0 = top, 480 = bottom)
+           vignette  : darkness of the area outside the lens (0 = transparent, 1 = black)
+           =========================================================== -->
+      <script>
+        var GLASS_CFG = {
+          x: 200,    // left / right inset from panel edge
+          y: 100,    // top  / bottom inset from panel edge
+          rx: 22,    // corner radius
+          rimWidth: 8,    // metallic rim stroke width
+          armY: 200,    // vertical position of temple arm & bridge
+          vignette: 0.22,  // shadow opacity outside lens
+        };
+      </script>
+
+      <!-- Empty SVG — the script below fills it from GLASS_CFG -->
+      <svg class="glasses-svg" id="glasses-svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      </svg>
+
+      <script>
+        /* Auto-generates the glasses SVG from GLASS_CFG — no edits needed below */
+        (function (g) {
+          var W = 800, H = 480;
+          var lx = g.x, ly = g.y;
+          var lw = W - 2 * lx;
+          var lh = H - 2 * ly;
+          var rx = g.rx;
+          var rw = g.rimWidth;
+          var ay = g.armY;
+          // Inner highlight is inset by (rimWidth/2 + 1) on each side
+          var hi = Math.round(rw / 2 + 1);
+
+          document.getElementById("glasses-svg").innerHTML = [
+            "<defs>",
+            /* Gradients */
+            '  <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">',
+            '    <stop offset="0%"   stop-color="#c8c8c8"/>',
+            '    <stop offset="30%"  stop-color="#e8e8e8"/>',
+            '    <stop offset="65%"  stop-color="#909090"/>',
+            '    <stop offset="100%" stop-color="#484848"/>',
+            "  </linearGradient>",
+            '  <linearGradient id="templeGrad" x1="0%" y1="0%" x2="100%" y2="0%">',
+            '    <stop offset="0%"   stop-color="#a0a0a0"/>',
+            '    <stop offset="100%" stop-color="#383838"/>',
+            "  </linearGradient>",
+            '  <linearGradient id="stubGrad" x1="100%" y1="0%" x2="0%" y2="0%">',
+            '    <stop offset="0%"   stop-color="#909090"/>',
+            '    <stop offset="100%" stop-color="#303030"/>',
+            "  </linearGradient>",
+            /* Filters */
+            '  <filter id="rimShadow" x="-4%" y="-4%" width="108%" height="108%">',
+            '    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.7)"/>',
+            "  </filter>",
+            '  <filter id="lensGlow" x="-2%" y="-2%" width="104%" height="104%">',
+            '    <feGaussianBlur stdDeviation="2.5" result="blur"/>',
+            '    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>',
+            "  </filter>",
+            /* Mask — punch the lens hole */
+            '  <mask id="lensMask">',
+            '    <rect width="' + W + '" height="' + H + '" fill="white"/>',
+            '    <rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="black"/>',
+            "  </mask>",
+            "</defs>",
+
+            /* Vignette outside lens */
+            '<rect width="' + W + '" height="' + H + '" fill="rgba(0,0,0,' + g.vignette + ')" mask="url(#lensMask)"/>',
+
+            /* Subtle blue AR tint inside lens */
+            '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="rgba(60,140,255,0.025)"/>',
+
+            /* Main metallic rim */
+            '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '"' +
+            ' fill="none" stroke="url(#rimGrad)" stroke-width="' + rw + '" filter="url(#rimShadow)"/>',
+
+            /* Inner highlight (inset by hi px) */
+            '<rect x="' + (lx + hi) + '" y="' + (ly + hi) + '" width="' + (lw - 2 * hi) + '" height="' + (lh - 2 * hi) + '" rx="' + Math.max(rx - hi, 0) + '"' +
+            ' fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>',
+
+            /* Right temple arm */
+            '<line x1="' + (lx + lw) + '" y1="' + ay + '" x2="' + W + '" y2="' + (ay - 4) + '"' +
+            ' stroke="url(#templeGrad)" stroke-width="11" stroke-linecap="round"/>',
+            '<circle cx="' + (lx + lw - 2) + '" cy="' + ay + '" r="5" fill="#999" stroke="#555" stroke-width="1.5"/>',
+
+            /* Left bridge stub */
+            '<line x1="' + lx + '" y1="' + ay + '" x2="0" y2="' + (ay - 4) + '"' +
+            ' stroke="url(#stubGrad)" stroke-width="9" stroke-linecap="round"/>',
+            '<circle cx="' + (lx + 2) + '" cy="' + ay + '" r="4" fill="#888" stroke="#444" stroke-width="1.5"/>',
+
+            /* Top glare streak */
+            '<path d="M' + (lx + 30) + ' ' + (ly + 16) + ' Q' + (lx + 186) + ' ' + (ly + 6) + ' ' + (lx + 346) + ' ' + (ly + 12) + '"' +
+            ' stroke="rgba(255,255,255,0.18)" stroke-width="3" fill="none" stroke-linecap="round"/>',
+
+            /* AR active glow strip (top-right half) */
+            '<path d="M' + (lx + Math.round(lw * 0.5)) + ' ' + ly + ' Q' + (lx + Math.round(lw * 0.85)) + ' ' + (ly - 4) + ' ' + (lx + lw) + ' ' + ly + '"' +
+            ' stroke="rgba(0,220,255,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#lensGlow)"/>',
+
+            /* AR status text */
+            '<text x="' + (lx + lw - 9) + '" y="' + (ly + 24) + '"' +
+            ' font-family="\'Orbitron\', monospace" font-size="11"' +
+            ' fill="rgba(0,210,255,0.85)" text-anchor="end" letter-spacing="1.5">AR \u25CF</text>',
+
+            /* Corner registration marks — auto-derived from lens bounds */
+            _corner(lx + 12, ly + 14, lx + 34, ly + 14, lx + 12, ly + 36),        /* top-left */
+            _corner(lx + lw - 12, ly + 14, lx + lw - 34, ly + 14, lx + lw - 12, ly + 36), /* top-right */
+            _corner(lx + 12, ly + lh - 14, lx + 34, ly + lh - 14, lx + 12, ly + lh - 36), /* bottom-left */
+            _corner(lx + lw - 12, ly + lh - 14, lx + lw - 34, ly + lh - 14, lx + lw - 12, ly + lh - 36), /* bottom-right */
+
+            /* Hint text */
+            '<text x="' + (W / 2) + '" y="' + (H - 11) + '"' +
+            ' font-family="\'Orbitron\', monospace" font-size="9"' +
+            ' fill="rgba(0,180,255,0.35)" text-anchor="middle" letter-spacing="2">DRAG TO ROTATE \u2022 SCROLL TO ZOOM</text>',
+          ].join("\n");
+
+          /* Helper: L-shaped corner bracket — elbow at (ex,ey), arms to (ax,ay) and (bx,by) */
+          function _corner(ex, ey, ax, ay, bx, by) {
+            return '<path d="M' + ax + ' ' + ay + ' L' + ex + ' ' + ey + ' L' + bx + ' ' + by + '"' +
+              ' stroke="rgba(0,200,255,0.45)" stroke-width="2" fill="none"' +
+              ' stroke-linecap="round" stroke-linejoin="round"/>';
+          }
+        })(GLASS_CFG);
+      </script>
+
+    </div><!-- /.glasses-overlay -->
+
+  </div><!-- /.ar-right-panel -->
+
+</div><!-- /.ar-split-screen -->
 
   <!-- ── 4. DONE SCREEN ── -->
   <div id="done-screen" class="lab-container hidden-view">
-    <h1>תודה רבה!</h1>
-    <p>השתתפותך במחקר הושלמה בהצלחה.</p>
-    <div class="lab-stats">
-      <p>תמונות נצפו: <strong id="stats-completed">0</strong> מתוך <strong id="stats-total">0</strong></p>
-    </div>
-    <p class="lab-note">
-      התוצאות הוצגו בדפדפן. תוכל לסגור דף זה.
-    </p>
-    <div class="lab-actions">
-      <button class="lab-btn" onclick="restartStudy()">התחל סשן חדש</button>
-    </div>
+    <div class="lab-container">
+  <h1>תודה רבה!</h1>
+  <p>השתתפותך במחקר הושלמה בהצלחה.</p>
+
+  <div class="lab-stats">
+    <p>תמונות נצפו: <strong id="stats-completed">0</strong> מתוך <strong id="stats-total">0</strong></p>
+  </div>
+
+  
+  <p class="lab-session-id" id="static-session-id-container" style="display: none;">
+    מזהה סשן: <code id="static-session-id"></code>
+  </p>
+  
+
+  <p class="lab-note">
+    
+    התוצאות הוצגו בדפדפן. תוכל לסגור דף זה.
+    
+  </p>
+
+  <div class="lab-actions">
+    <a href="/" class="lab-btn" id="restart-btn">התחל סשן חדש</a>
+  </div>
+</div>
   </div>
 
   <!-- ── DATA FOR MOCKUP ── -->
@@ -1320,9 +4562,12 @@
     "image_file": "0027.jpg"
   }
 ];
-    window.FOOD_IMAGE_URL = "";
   </script>
-  <script src="static/static_app.js"></script>
+  
   <script src="static/scene3d.js"></script>
+
+  <script src="static/app.js"></script>
+  
 </body>
+
 </html>

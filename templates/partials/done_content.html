@@ -1,0 +1,30 @@
+<div class="lab-container">
+  <h1>תודה רבה!</h1>
+  <p>השתתפותך במחקר הושלמה בהצלחה.</p>
+
+  <div class="lab-stats">
+    <p>תמונות נצפו: <strong id="stats-completed">{{ completed|default(0) }}</strong> מתוך <strong id="stats-total">{{ total|default(0) }}</strong></p>
+  </div>
+
+  {% if is_static %}
+  <p class="lab-session-id" id="static-session-id-container" style="display: none;">
+    מזהה סשן: <code id="static-session-id"></code>
+  </p>
+  {% elif session_id %}
+  <p class="lab-session-id">
+    מזהה סשן: <code>{{ session_id[:8] }}…</code>
+  </p>
+  {% endif %}
+
+  <p class="lab-note">
+    {% if is_static %}
+    התוצאות הוצגו בדפדפן. תוכל לסגור דף זה.
+    {% else %}
+    התשובות נשמרו בהצלחה. תוכל לסגור דף זה.
+    {% endif %}
+  </p>
+
+  <div class="lab-actions">
+    <a href="/" class="lab-btn" id="restart-btn">התחל סשן חדש</a>
+  </div>
+</div>

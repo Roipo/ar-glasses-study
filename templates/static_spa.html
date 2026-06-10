@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}מחקר משקפי AR — מוקאפ סטטי{% endblock %}
+
+{% block head %}
+<style>
+  .hidden-view { display: none !important; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+{% endblock %}
+
+{% block body_class %}lab-theme{% endblock %}
+
+{% block body %}
+  <!-- ── 1. WELCOME SCREEN ── -->
+  <div id="welcome-screen" class="lab-container">
+    {% include "partials/welcome_content.html" %}
+  </div>
+
+  <!-- ── 2. QUESTIONNAIRE SCREEN ── -->
+  <div id="questionnaire-screen" class="lab-container hidden-view">
+    {% include "partials/questionnaire_content.html" %}
+  </div>
+
+  <!-- ── 3. AR VIEW SCREEN ── -->
+  {% include "partials/ar_view_content.html" %}
+
+  <!-- ── 4. DONE SCREEN ── -->
+  <div id="done-screen" class="lab-container hidden-view">
+    {% include "partials/done_content.html" %}
+  </div>
+
+  <!-- ── DATA FOR MOCKUP ── -->
+  <script>
+    const QUESTIONNAIRE = {{ questionnaire_json | safe }};
+    const ALL_TRIALS = {{ trials_json | safe }};
+  </script>
+  
+  <script src="{{ url_for('static', filename='scene3d.js') }}"></script>
+{% endblock %}
