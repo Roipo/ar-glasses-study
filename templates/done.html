@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}תודה על השתתפותך{% endblock %}
+{% block body_class %}lab-theme{% endblock %}
+
+{% block body %}
+<div class="lab-container">
+  <h1>תודה רבה!</h1>
+  <p>השתתפותך במחקר הושלמה בהצלחה.</p>
+
+  <div class="lab-stats">
+    <p>תמונות נצפו: <strong>{{ completed }}</strong> מתוך <strong>{{ total }}</strong></p>
+  </div>
+
+  {% if session_id %}
+  <p class="lab-session-id">
+    מזהה סשן: <code>{{ session_id[:8] }}…</code>
+  </p>
+  {% endif %}
+
+  <p class="lab-note">
+    התשובות נשמרו בהצלחה. תוכל לסגור דף זה.
+  </p>
+
+  <div class="lab-actions">
+    <a href="/" class="lab-btn" id="restart-btn">התחל סשן חדש</a>
+  </div>
+</div>
+{% endblock %}

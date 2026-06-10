@@ -1,0 +1,397 @@
+questionnaire:
+  title: "שאלון מקדים"
+
+  # ---------------------------------------------------------
+  # Definitions & DRY Anchors (סולמות קבועים למניעת כפילויות)
+  # ---------------------------------------------------------
+  scales:
+    yes_no: &yes_no
+      - "כן"
+      - "לא"
+    
+    usage_frequency: &usage_frequency
+      - "אף פעם"
+      - "בעבר"
+      - "לעיתים רחוקות"
+      - "באופן שבועי"
+      - "באופן יומי"
+      
+    agreement_likert: &agreement_likert
+      - "מסכים מאוד"
+      - "מסכים"
+      - "ניטרלי"
+      - "לא מסכים"
+      - "בכלל לא מסכים"
+      
+    scale_1_to_5: &scale_1_to_5
+      min: 1
+      max: 5
+      
+    scale_1_to_10: &scale_1_to_10
+      min: 1
+      max: 10
+
+  # ---------------------------------------------------------
+  # Questionnaire Sections (פרקי השאלון)
+  # ---------------------------------------------------------
+  sections:
+    - name: "פרטים אישיים בדמוגרפיה"
+      questions:
+        - id: "age"
+          text: "גיל"
+          type: "number"
+        - id: "gender"
+          text: "זכר/נקבה"
+          type: "single_choice"
+          options: ["זכר", "נקבה"]
+        - id: "height"
+          text: "גובה"
+          type: "number"
+        - id: "weight"
+          text: "משקל"
+          type: "number"
+        - id: "bmi"
+          text: "BMI (אם ידוע)"
+          type: "number"
+        - id: "marital_status"
+          text: "סטטוס משפחתי"
+          type: "text"
+        - id: "children_count"
+          text: "מספר ילדים"
+          type: "number"
+        - id: "occupation"
+          text: "תחום עיסוק"
+          type: "text"
+        - id: "education"
+          text: "רמת השכלה"
+          type: "text"
+        - id: "birth_country"
+          text: "ארץ לידה"
+          type: "text"
+
+    - name: "מצב בריאותי"
+      questions:
+        - id: "generally_healthy"
+          text: "בריא בדרך כלל? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "diseases"
+          text: "מחלות:"
+          type: "text"
+        - id: "hospitalized_recently"
+          text: "אושפזת בשנים האחרונות? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "hospitalized_2_years"
+          text: "אם כן האם בשנתיים האחרונות? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+          condition: "hospitalized_recently == 'כן'"
+        - id: "regular_meds"
+          text: "האם אתה נוטל תרופות קבועות? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "regular_meds_details"
+          text: "אם כן איזה?"
+          type: "text"
+          condition: "regular_meds == 'כן'"
+        - id: "sensitivities"
+          text: "רגישויות:"
+          type: "multiple_choice"
+          options:
+            - "חלב פרה"
+            - "ביצים"
+            - "בוטנים"
+            - "אגוזי עץ (שקדים, אגוזי מלך, קשיו, פיסטוק וכו')"
+            - "סויה"
+            - "חיטה"
+            - "דגים"
+            - "רכיכות וסרטנים (שרימפס, לובסטר, סרטן וכו')"
+            - "שומשום"
+            - "אחר:"
+        - id: "allergies"
+          text: "אלרגיות:"
+          type: "multiple_choice"
+          options:
+            - "לקטוז"
+            - "גלוטן"
+            - "פרוקטוז (סוכר פירות)"
+            - "FODMAPs"
+            - "היסטמין"
+            - "קפאין"
+            - "אלכוהול"
+            - "סולפיטים"
+            - "אחר:"
+        - id: "environmental_allergies"
+          text: "אלרגיות סביבתיות"
+          type: "multiple_choice"
+          options:
+            - "אבק הבית וקרדית האבק"
+            - "אבקנים (פולן)"
+            - "פרוות בעלי חיים"
+            - "עובש"
+            - "עקיצות חרקים"
+            - "אחר:"
+        - id: "heartburn"
+          text: "האם אתה סובל מצרבות?"
+          type: "single_choice"
+          options: *yes_no
+
+    - name: "אורח חיים"
+      questions:
+        - id: "activity_level"
+          text: "רמת הפעילות הגופנית:"
+          type: "single_choice"
+          options:
+            - "יושבני / ללא פעילות גופנית"
+            - "פעילות קלה"
+            - "פעילות בינונית"
+            - "פעילות גבוהה / אינטנסיבית"
+        - id: "workout_frequency"
+          text: "כמה פעמים בשבוע אתה עושה כושר?"
+          type: "single_choice"
+          options:
+            - "בכלל לא"
+            - "פעם אחת"
+            - "2-3"
+            - "4-5"
+            - "6 ומעלה"
+        - id: "sleep_hours"
+          text: "כמה שעות שינה אתה ישן ביום?"
+          type: "single_choice"
+          options:
+            - "פחות מ-5"
+            - "5-6"
+            - "7-8"
+            - "8 ומעלה"
+        - id: "sleep_quality"
+          text: "דרג מ1 עד 5 את איכות השינה שלך"
+          type: "scale"
+          scale_definition: *scale_1_to_5
+        - id: "substances_usage"
+          text: "האם אתה משתמש באחד מהחומרים הבאים?"
+          type: "matrix_single_choice"
+          options: *usage_frequency
+          items:
+            - "אלכוהול"
+            - "ניקוטין / סיגריות / סיגריה אלקטרונית"
+            - "קנאביס / מריחואנה"
+            - "חומרים פסיכואקטיביים אחרים"
+            - "תרופות המשפיעות על תיאבון או משקל"
+        - id: "substances_recent_2_years"
+          text: "אם ענית כן על השאלות 1-5 האם השימוש היה בשנתיים האחרונות?"
+          type: "matrix_single_choice"
+          options: *yes_no
+          items:
+            - "אלכוהול (בשנתיים האחרונות?)"
+            - "ניקוטין (בשנתיים האחרונות?)"
+            - "קנאביס (בשנתיים האחרונות?)"
+            - "חומרים פסיכואקטיביים אחרים (בשנתיים האחרונות?)"
+            - "תרופות משפיעות על תיאבון או משקל (בשנתיים האחרונות?)"
+
+    - name: "אכילה"
+      questions:
+        - id: "meals_per_day"
+          text: "כמה ארוחות ביום אתה אוכל?"
+          type: "single_choice"
+          options:
+            - "1 ביום"
+            - "2 ביום"
+            - "3 ביום"
+            - "4 ומעלה"
+        - id: "eating_times"
+          text: "באילו שעות אתה בדרך כלל אוכל?"
+          type: "multiple_choice"
+          options:
+            - "בוקר"
+            - "צהרים"
+            - "ערב"
+            - "לילה"
+        - id: "night_eating"
+          text: "האם אתה נוטה לאכול בלילה? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "snacking"
+          text: "האם אתה נוטה לנשנש בין ארוחות? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "caffeine_consumption"
+          text: "האם אתה צורך קפה/קפאין? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "caffeine_frequency"
+          text: "אם כן כמה פעמים בשבוע?"
+          type: "single_choice"
+          options:
+            - "1-4"
+            - "פעם ביום"
+            - "פעמיים ביום"
+            - "3 פעמים ביום ומעלה"
+          condition: "caffeine_consumption == 'כן'"
+        - id: "diet_type"
+          text: "אורח אכילה:"
+          type: "single_choice"
+          options:
+            - "אוכל כל"
+            - "פסקטריין (אוכל דגים)"
+            - "צמחוני"
+            - "טבעוני"
+            - "אחר:"
+        - id: "specific_diet"
+          text: "האם אתה בדיאטה מסוימת? (ניתן לענות על יותר מאחד)"
+          type: "multiple_choice"
+          options:
+            - "קיטו"
+            - "פליאו"
+            - "ספירת קלוריות"
+            - "צום לסירוגין"
+            - "אחר:"
+        - id: "past_diets_count"
+          text: "כמה דיאטות ניסית בעבר?"
+          type: "single_choice"
+          options:
+            - "0"
+            - "1"
+            - "2-3"
+            - "4 ומעלה"
+        - id: "diet_adherence"
+          text: "האם הצלחת להתמיד בהן? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "eating_out_frequency"
+          text: "כמה פעמים אתה נוהג לאכול בחוץ בשבוע:"
+          type: "single_choice"
+          options:
+            - "0"
+            - "1-2"
+            - "3-4"
+            - "5 ומעלה"
+        - id: "social_media_time"
+          text: "כמה זמן ביום אתה צורך תוכן ברשתות חברתיות?"
+          type: "text"
+        - id: "food_videos_effect"
+          text: "האם סרטוני אוכל משפיעים על החשק שלך לאכול? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "food_videos_effect_rating"
+          text: "דרג מ-1 עד 5"
+          type: "scale"
+          scale_definition: *scale_1_to_5
+          condition: "food_videos_effect == 'כן'"
+        - id: "food_preferences_liking"
+          text: "כמה אתה אוהב את סוגי המזון הבאים:"
+          type: "matrix_scale"
+          scale_definition: *scale_1_to_5
+          items:
+            - "מזון מהיר"
+            - "אוכל חריף"
+            - "שתייה ממותקת"
+            - "חטיפים"
+            - "ירקות"
+            - "פירות"
+            - "לחמים ופחמימות"
+            - "מתוקים"
+        - id: "food_preferences_consumption"
+          text: "כמה אתה צורך את סוגי המזון הבאים:"
+          type: "matrix_scale"
+          scale_definition: *scale_1_to_5
+          items:
+            - "מזון מהיר"
+            - "אוכל חריף"
+            - "שתייה ממותקת"
+            - "חטיפים"
+            - "ירקות"
+            - "פירות"
+            - "לחמים ופחמימות"
+            - "מתוקים"
+        - id: "healthy_eating_importance"
+          text: "עד כמה חשוב לך לאכול בריא?"
+          type: "scale"
+          scale_definition: *scale_1_to_5
+        - id: "temptation_resistance_difficulty"
+          text: "עד כמה קשה לך לעמוד בפיתויים?"
+          type: "scale"
+          scale_definition: *scale_1_to_5
+        - id: "regret_unhealthy_eating"
+          text: "עד כמה אתה מתחרט לאחר אכילה לא בריאה?"
+          type: "scale"
+          scale_definition: *scale_1_to_5
+        - id: "calorie_tracking"
+          text: "האם אתה עוקב אחרי קלוריות?"
+          type: "single_choice"
+          options: *yes_no
+        - id: "nutritional_goals"
+          text: "סמן את כל המטרות התזונתיות שלך"
+          type: "multiple_choice"
+          options:
+            - "ירידה במשקל"
+            - "עלייה במשקל"
+            - "שמירה על המשקל"
+            - "אכילה בריאה יותר"
+            - "העלאת מסה"
+            - "שיפור אנרגיה"
+            - "שמירה על כושר"
+            - "איזון מנטלי"
+            - "שיפור ביצועים ספורטיביים"
+        - id: "last_meal_time"
+          text: "מתי אכלת בפעם האחרונה?"
+          type: "single_choice"
+          options:
+            - "פחות משעה"
+            - "1-3 שעות"
+            - "3-5 שעות"
+            - "יותר מ-5 שעות"
+        - id: "hunger_level"
+          text: "כמה אתה רעב מ-1 עד 10"
+          type: "scale"
+          scale_definition: *scale_1_to_10
+        - id: "stress_level"
+          text: "עד כמה אתה מרגיש לחוץ היום מ1 עד 5?"
+          type: "scale"
+          scale_definition: *scale_1_to_5
+
+    - name: "הרגלים פסיכולוגיים"
+      questions:
+        - id: "behavioral_likert_scale"
+          text: "דרג את השאלות הבאות:"
+          type: "matrix_single_choice"
+          options: *agreement_likert
+          items:
+            - "אני מקבל החלטות אימפולסיביות לגבי אוכל"
+            - "קשה לי לדחות סיפוקים"
+            - "אני מתפתה בקלות לאוכל"
+            - "דעת אחרים משפיעה על בחירות האוכל שלי"
+            - "ביקורות אוכל משפיעות עליי"
+            - "אני מושפע מטרנדים"
+            - "אני בודק ערכים תזונתיים לפני אכילה"
+            - "אני מתכנן מראש מה לאכול"
+            - "אני אוכל רק כשאני רעב"
+            - "אני מרגיש שליטה בהרגלי האכילה שלי"
+            - "אני אוכל ארוחת צהרים בכל יום בשעה קבועה"
+            - "אני אוכל מהר"
+            - "אני אוכל תוך כדי צפייה במסך"
+            - "אני אוכל לרוב בחברת אנשים"
+            - "ריחות משפיעים על בחירת האוכל שלי"
+
+    - name: "מציאות רבודה AR"
+      questions:
+        - id: "wears_glasses"
+          text: "האם אתה מרכיב משקפיים? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "vr_experience"
+          text: "האם התנסית בעבר במשקפי VR (מציאות מדומה)? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "ar_experience"
+          text: "האם התנסית בעבר במשקפי AR (מציאות רבודה)? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "real_time_recommendations"
+          text: "האם אתה מרגיש בנוח לקבל המלצות בזמן אמת? כן/לא"
+          type: "single_choice"
+          options: *yes_no
+        - id: "digital_coach_interest"
+          text: "האם היית רוצה מאמן תזונה דיגיטלי? כן/לא"
+          type: "single_choice"
+          options: *yes_no

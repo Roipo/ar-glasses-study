@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block title %}תמונה {{ trial_index }} מתוך {{ total }}{% endblock %}
+
+{% block head %}
+{# Three.js UMD + OrbitControls — loaded as plain scripts, no importmap needed #}
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+{% endblock %}
+
+{% block body %}
+<div class="ar-split-screen hide-3d" id="ar-screen">
+
+  <!-- ══════════════════════════════════════════
+       LEFT PANEL — Plain food image (no AR)
+       ══════════════════════════════════════════ -->
+  <div class="ar-left-panel">
+    <div class="panel-label">📷 מסך המחשב</div>
+    <img src="{{ url_for('serve_image', filename=trial.image_file) }}" alt="{{ trial.name }}" class="ar-food-img-plain"
+      id="ar-food-img" draggable="false">
+
+    <!-- AR HUD text box — placed in left panel by default since 3D is off by default -->
+    <div class="glasses-ar-hud" id="ar-hud">
+      <div class="glasses-ar-inner">
+        <div class="glasses-ar-message" dir="rtl">{{ trial['Final Text'] }}</div>
+        <div class="glasses-ar-sub">{{ trial.name }}</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         RESPONSE AREA — centered at bottom of food image panel (visually on the right)
+         ══════════════════════════════════════════ -->
+    <div class="ar-response-area" id="ar-response-area">
+      <p class="ar-response-prompt" dir="rtl">עד כמה סביר שתזמין מנה זו? (1 = בכלל לא, 9 = מאוד)</p>
+      <div class="ar-response-btns">
+        {% for val in range(1, 10) %}
+          <button class="response-btn btn-scale-val" onclick="recordResponse('{{ val }}')">
+            <span class="response-label">{{ val }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- End Early -->
+    <button class="btn-end-early" id="btn-end-early" onclick="finishEarly()">
+      ⏹ סיים מוקדם
+    </button>
+
+    <!-- Toggle 3D View -->
+    <button class="btn-toggle-3d off" id="btn-toggle-3d" onclick="toggle3DView()">
+      🕶 תצוגת תלת-ממד: כבויה
+    </button>
+
+    <!-- Progress bar -->
+    <div class="ar-progress-bar-container" aria-label="התקדמות">
+      <div class="ar-progress-bar-fill" style="width: {{ (trial_index / total * 100) | round(1) }}%"></div>
+    </div>
+
+    <!-- Transition flash overlay -->
+    <div class="ar-transition" id="ar-transition" aria-hidden="true"></div>
+  </div>
+
+  <!-- Thin glowing divider -->
+  <div class="ar-panel-divider" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════
+       RIGHT PANEL — 3D Desk Scene + Glasses
+       ══════════════════════════════════════════ -->
+  <div class="ar-right-panel" id="ar-right-panel">
+    <div class="panel-label">👓 מבט דרך המשקפיים</div>
+
+    <!-- Three.js renders here -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- ── Single-lens glasses frame overlay ── -->
+    <div class="glasses-overlay">
+
+      <!-- ═══════════════════════════════════════════════════════════
+           GLASSES FRAME CONFIG — only edit numbers inside GLASS_CFG
+           ═══════════════════════════════════════════════════════════
+           x / y     : inset of the lens from each panel edge (px in 800×480 space)
+           rx        : corner radius of the lens
+           rimWidth  : thickness of the metallic rim
+           armY      : vertical centre of the temple arm & bridge stub (0 = top, 480 = bottom)
+           vignette  : darkness of the area outside the lens (0 = transparent, 1 = black)
+           =========================================================== -->
+      <script>
+        var GLASS_CFG = {
+          x: 200,    // left / right inset from panel edge
+          y: 100,    // top  / bottom inset from panel edge
+          rx: 22,    // corner radius
+          rimWidth: 8,    // metallic rim stroke width
+          armY: 200,    // vertical position of temple arm & bridge
+          vignette: 0.22,  // shadow opacity outside lens
+        };
+      </script>
+
+      <!-- Empty SVG — the script below fills it from GLASS_CFG -->
+      <svg class="glasses-svg" id="glasses-svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      </svg>
+
+      <script>
+        /* Auto-generates the glasses SVG from GLASS_CFG — no edits needed below */
+        (function (g) {
+          var W = 800, H = 480;
+          var lx = g.x, ly = g.y;
+          var lw = W - 2 * lx;
+          var lh = H - 2 * ly;
+          var rx = g.rx;
+          var rw = g.rimWidth;
+          var ay = g.armY;
+          // Inner highlight is inset by (rimWidth/2 + 1) on each side
+          var hi = Math.round(rw / 2 + 1);
+
+          document.getElementById("glasses-svg").innerHTML = [
+            "<defs>",
+            /* Gradients */
+            '  <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">',
+            '    <stop offset="0%"   stop-color="#c8c8c8"/>',
+            '    <stop offset="30%"  stop-color="#e8e8e8"/>',
+            '    <stop offset="65%"  stop-color="#909090"/>',
+            '    <stop offset="100%" stop-color="#484848"/>',
+            "  </linearGradient>",
+            '  <linearGradient id="templeGrad" x1="0%" y1="0%" x2="100%" y2="0%">',
+            '    <stop offset="0%"   stop-color="#a0a0a0"/>',
+            '    <stop offset="100%" stop-color="#383838"/>',
+            "  </linearGradient>",
+            '  <linearGradient id="stubGrad" x1="100%" y1="0%" x2="0%" y2="0%">',
+            '    <stop offset="0%"   stop-color="#909090"/>',
+            '    <stop offset="100%" stop-color="#303030"/>',
+            "  </linearGradient>",
+            /* Filters */
+            '  <filter id="rimShadow" x="-4%" y="-4%" width="108%" height="108%">',
+            '    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.7)"/>',
+            "  </filter>",
+            '  <filter id="lensGlow" x="-2%" y="-2%" width="104%" height="104%">',
+            '    <feGaussianBlur stdDeviation="2.5" result="blur"/>',
+            '    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>',
+            "  </filter>",
+            /* Mask — punch the lens hole */
+            '  <mask id="lensMask">',
+            '    <rect width="' + W + '" height="' + H + '" fill="white"/>',
+            '    <rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="black"/>',
+            "  </mask>",
+            "</defs>",
+
+            /* Vignette outside lens */
+            '<rect width="' + W + '" height="' + H + '" fill="rgba(0,0,0,' + g.vignette + ')" mask="url(#lensMask)"/>',
+
+            /* Subtle blue AR tint inside lens */
+            '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="rgba(60,140,255,0.025)"/>',
+
+            /* Main metallic rim */
+            '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '"' +
+            ' fill="none" stroke="url(#rimGrad)" stroke-width="' + rw + '" filter="url(#rimShadow)"/>',
+
+            /* Inner highlight (inset by hi px) */
+            '<rect x="' + (lx + hi) + '" y="' + (ly + hi) + '" width="' + (lw - 2 * hi) + '" height="' + (lh - 2 * hi) + '" rx="' + Math.max(rx - hi, 0) + '"' +
+            ' fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>',
+
+            /* Right temple arm */
+            '<line x1="' + (lx + lw) + '" y1="' + ay + '" x2="' + W + '" y2="' + (ay - 4) + '"' +
+            ' stroke="url(#templeGrad)" stroke-width="11" stroke-linecap="round"/>',
+            '<circle cx="' + (lx + lw - 2) + '" cy="' + ay + '" r="5" fill="#999" stroke="#555" stroke-width="1.5"/>',
+
+            /* Left bridge stub */
+            '<line x1="' + lx + '" y1="' + ay + '" x2="0" y2="' + (ay - 4) + '"' +
+            ' stroke="url(#stubGrad)" stroke-width="9" stroke-linecap="round"/>',
+            '<circle cx="' + (lx + 2) + '" cy="' + ay + '" r="4" fill="#888" stroke="#444" stroke-width="1.5"/>',
+
+            /* Top glare streak */
+            '<path d="M' + (lx + 30) + ' ' + (ly + 16) + ' Q' + (lx + 186) + ' ' + (ly + 6) + ' ' + (lx + 346) + ' ' + (ly + 12) + '"' +
+            ' stroke="rgba(255,255,255,0.18)" stroke-width="3" fill="none" stroke-linecap="round"/>',
+
+            /* AR active glow strip (top-right half) */
+            '<path d="M' + (lx + Math.round(lw * 0.5)) + ' ' + ly + ' Q' + (lx + Math.round(lw * 0.85)) + ' ' + (ly - 4) + ' ' + (lx + lw) + ' ' + ly + '"' +
+            ' stroke="rgba(0,220,255,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#lensGlow)"/>',
+
+            /* AR status text */
+            '<text x="' + (lx + lw - 9) + '" y="' + (ly + 24) + '"' +
+            ' font-family="\'Orbitron\', monospace" font-size="11"' +
+            ' fill="rgba(0,210,255,0.85)" text-anchor="end" letter-spacing="1.5">AR \u25CF</text>',
+
+            /* Corner registration marks — auto-derived from lens bounds */
+            _corner(lx + 12, ly + 14, lx + 34, ly + 14, lx + 12, ly + 36),        /* top-left */
+            _corner(lx + lw - 12, ly + 14, lx + lw - 34, ly + 14, lx + lw - 12, ly + 36), /* top-right */
+            _corner(lx + 12, ly + lh - 14, lx + 34, ly + lh - 14, lx + 12, ly + lh - 36), /* bottom-left */
+            _corner(lx + lw - 12, ly + lh - 14, lx + lw - 34, ly + lh - 14, lx + lw - 12, ly + lh - 36), /* bottom-right */
+
+            /* Hint text */
+            '<text x="' + (W / 2) + '" y="' + (H - 11) + '"' +
+            ' font-family="\'Orbitron\', monospace" font-size="9"' +
+            ' fill="rgba(0,180,255,0.35)" text-anchor="middle" letter-spacing="2">DRAG TO ROTATE \u2022 SCROLL TO ZOOM</text>',
+          ].join("\n");
+
+          /* Helper: L-shaped corner bracket — elbow at (ex,ey), arms to (ax,ay) and (bx,by) */
+          function _corner(ex, ey, ax, ay, bx, by) {
+            return '<path d="M' + ax + ' ' + ay + ' L' + ex + ' ' + ey + ' L' + bx + ' ' + by + '"' +
+              ' stroke="rgba(0,200,255,0.45)" stroke-width="2" fill="none"' +
+              ' stroke-linecap="round" stroke-linejoin="round"/>';
+          }
+        })(GLASS_CFG);
+      </script>
+
+
+      <!-- AR HUD is placed in left panel by default and moved here dynamically when 3D is toggled on -->
+
+    </div><!-- /.glasses-overlay -->
+
+  </div><!-- /.ar-right-panel -->
+
+</div><!-- /.ar-split-screen -->
+
+<!-- Data for JS (set before scene3d.js runs) and 3D View Toggle -->
+<script>
+  const TRIAL_START_TIME = Date.now();
+  const NEXT_URL = "{{ url_for('next_trial') }}";
+  const FINISH_URL = "{{ url_for('finish_early') }}";
+  window.FOOD_IMAGE_URL = "{{ url_for('serve_image', filename=trial.image_file) }}";
+
+  function toggle3DView() {
+    const screen = document.getElementById("ar-screen");
+    const btn = document.getElementById("btn-toggle-3d");
+    const hud = document.getElementById("ar-hud");
+    const leftPanel = document.querySelector(".ar-left-panel");
+    const glassesOverlay = document.querySelector(".glasses-overlay");
+
+    if (screen.classList.contains("hide-3d")) {
+      // Turn 3D ON
+      screen.classList.remove("hide-3d");
+      btn.innerHTML = "🕶 תצוגת תלת-ממד: פעילה";
+      btn.classList.remove("off");
+      
+      // Move HUD back to right panel glasses overlay
+      if (hud && glassesOverlay) {
+        glassesOverlay.appendChild(hud);
+      }
+
+      // Trigger window resize so Three.js adjusts its canvas size
+      setTimeout(function () {
+        window.dispatchEvent(new Event("resize"));
+      }, 150);
+    } else {
+      // Turn 3D OFF
+      screen.classList.add("hide-3d");
+      btn.innerHTML = "🕶 תצוגת תלת-ממד: כבויה";
+      btn.classList.add("off");
+
+      // Move HUD to left panel so AR text is still visible
+      if (hud && leftPanel) {
+        leftPanel.appendChild(hud);
+      }
+    }
+  }
+</script>
+{# scene3d.js is a plain (non-module) script — THREE is already global from the CDN tag above #}
+<script src="{{ url_for('static', filename='scene3d.js') }}"></script>
+{% endblock %}

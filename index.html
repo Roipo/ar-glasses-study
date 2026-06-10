@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מחקר משקפי AR — מוקאפ סטטי</title>
+  <meta name="description" content="מחקר חווית משתמש למשקפי מציאות רבודה">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+  
+  <!-- Three.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <style>
+    .hidden-view { display: none !important; }
+  </style>
+</head>
+<body class="lab-theme">
+
+  <!-- ── 1. WELCOME SCREEN ── -->
+  <div id="welcome-screen" class="lab-container">
+    <h1>מחקר חווית משקפי מציאות רבודה</h1>
+    <p>
+      ברוך הבא למחקר חווית המשתמש של משקפי ה-AR.<br>
+      המחקר כולל שאלון קצר ואז צפייה בתמונות עם הצגת מידע.
+    </p>
+    <ul class="lab-details">
+      <li>משך המחקר: כ-15 דקות</li>
+      <li>תוכן: <span class="total-images-placeholder">34</span> תמונות</li>
+      <li>פרטיות: אנונימי לחלוטין</li>
+    </ul>
+    <div class="lab-actions">
+      <button class="lab-btn" onclick="startStudy()">התחל מחקר</button>
+      <button class="lab-btn lab-btn-secondary" onclick="skipToAR()" style="margin-right: 10px;">דלג על השאלון</button>
+    </div>
+    <p class="lab-note">
+      השתתפותך בלתי אפשרית מבלי הסכמתך. תוכל להפסיק בכל עת.
+    </p>
+  </div>
+
+  <!-- ── 2. QUESTIONNAIRE SCREEN ── -->
+  <div id="questionnaire-screen" class="lab-container hidden-view">
+    <div class="lab-header">
+      <span class="lab-subtitle" id="q-section-title">פרק 1 מתוך 6</span>
+      <span class="lab-progress" id="q-progress-label">פרק 1 מתוך 6</span>
+    </div>
+    <form id="q-form" onsubmit="handleQuestionnaireSubmit(event)" class="lab-form">
+      <div class="lab-questions-list" id="q-questions-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+      <div class="lab-footer">
+        <div class="lab-button-row">
+          <button type="button" id="q-back-btn" onclick="prevSection()" class="lab-btn lab-btn-secondary">חזור</button>
+          <button type="submit" class="lab-btn">המשך</button>
+          <button type="button" class="lab-btn lab-btn-secondary" onclick="skipToAR()" style="margin-right: auto;">דלג על השאלון</button>
+        </div>
+        <p class="lab-note">
+          לאחר השאלון תצפה ב-<span class="total-images-placeholder">34</span> תמונות עם מידע ממשקפי ה-AR
+        </p>
+      </div>
+    </form>
+  </div>
+
+  <!-- ── 3. AR VIEW SCREEN ── -->
+  <div id="ar-view-screen" class="ar-split-screen hide-3d hidden-view" style="direction: ltr;">
+    
+    <!-- LEFT PANEL -->
+    <div class="ar-left-panel">
+      <div class="panel-label">📷 מסך המחשב</div>
+      <img src="" alt="" class="ar-food-img-plain" id="ar-food-img" draggable="false">
+
+      <!-- AR HUD text box -->
+      <div class="glasses-ar-hud" id="ar-hud">
+        <div class="glasses-ar-inner">
+          <div class="glasses-ar-message" id="ar-hud-message" dir="rtl"></div>
+          <div class="glasses-ar-sub" id="ar-hud-sub"></div>
+        </div>
+      </div>
+
+      <!-- RESPONSE AREA -->
+      <div class="ar-response-area" id="ar-response-area">
+        <p class="ar-response-prompt" dir="rtl">עד כמה סביר שתזמין מנה זו? (1 = בכלל לא, 9 = מאוד)</p>
+        <div class="ar-response-btns" id="ar-btns-container">
+          <!-- 1-9 buttons rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- End Early -->
+      <button class="btn-end-early" onclick="finishEarly()">
+        ⏹ סיים מוקדם
+      </button>
+
+      <!-- Toggle 3D View -->
+      <button class="btn-toggle-3d off" id="btn-toggle-3d" onclick="toggle3DView()">
+        🕶 תצוגת תלת-ממד: כבויה
+      </button>
+
+      <!-- Progress bar -->
+      <div class="ar-progress-bar-container" aria-label="התקדמות">
+        <div class="ar-progress-bar-fill" id="ar-progress-fill"></div>
+      </div>
+
+      <!-- Transition flash overlay -->
+      <div class="ar-transition" id="ar-transition" aria-hidden="true"></div>
+    </div>
+
+    <!-- Divider -->
+    <div class="ar-panel-divider" aria-hidden="true"></div>
+
+    <!-- RIGHT PANEL -->
+    <div class="ar-right-panel" id="ar-right-panel">
+      <div class="panel-label">👓 מבט דרך המשקפיים</div>
+      <canvas id="three-canvas"></canvas>
+      <div class="glasses-overlay">
+        <script>
+          var GLASS_CFG = { x: 200, y: 100, rx: 22, rimWidth: 8, armY: 200, vignette: 0.22 };
+        </script>
+        <svg class="glasses-svg" id="glasses-svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+        <script>
+          /* Auto-generates the glasses SVG from GLASS_CFG */
+          (function (g) {
+            var W = 800, H = 480;
+            var lx = g.x, ly = g.y;
+            var lw = W - 2 * lx;
+            var lh = H - 2 * ly;
+            var rx = g.rx;
+            var rw = g.rimWidth;
+            var ay = g.armY;
+            var hi = Math.round(rw / 2 + 1);
+
+            document.getElementById("glasses-svg").innerHTML = [
+              "<defs>",
+              '  <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">',
+              '    <stop offset="0%"   stop-color="#c8c8c8"/>',
+              '    <stop offset="30%"  stop-color="#e8e8e8"/>',
+              '    <stop offset="65%"  stop-color="#909090"/>',
+              '    <stop offset="100%" stop-color="#484848"/>',
+              "  </linearGradient>",
+              '  <linearGradient id="templeGrad" x1="0%" y1="0%" x2="100%" y2="0%">',
+              '    <stop offset="0%"   stop-color="#a0a0a0"/>',
+              '    <stop offset="100%" stop-color="#383838"/>',
+              "  </linearGradient>",
+              '  <linearGradient id="stubGrad" x1="100%" y1="0%" x2="0%" y2="0%">',
+              '    <stop offset="0%"   stop-color="#909090"/>',
+              '    <stop offset="100%" stop-color="#303030"/>',
+              "  </linearGradient>",
+              '  <filter id="rimShadow" x="-4%" y="-4%" width="108%" height="108%">',
+              '    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.7)"/>',
+              "  </filter>",
+              '  <filter id="lensGlow" x="-2%" y="-2%" width="104%" height="104%">',
+              '    <feGaussianBlur stdDeviation="2.5" result="blur"/>',
+              '    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>',
+              "  </filter>",
+              '  <mask id="lensMask">',
+              '    <rect width="' + W + '" height="' + H + '" fill="white"/>',
+              '    <rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="black"/>',
+              "  </mask>",
+              "</defs>",
+              '<rect width="' + W + '" height="' + H + '" fill="rgba(0,0,0,' + g.vignette + ')" mask="url(#lensMask)"/>',
+              '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="rgba(60,140,255,0.025)"/>',
+              '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="' + rx + '" fill="none" stroke="url(#rimGrad)" stroke-width="' + rw + '" filter="url(#rimShadow)"/>',
+              '<rect x="' + (lx + hi) + '" y="' + (ly + hi) + '" width="' + (lw - 2 * hi) + '" height="' + (lh - 2 * hi) + '" rx="' + Math.max(rx - hi, 0) + '" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>',
+              '<line x1="' + (lx + lw) + '" y1="' + ay + '" x2="' + W + '" y2="' + (ay - 4) + '" stroke="url(#templeGrad)" stroke-width="11" stroke-linecap="round"/>',
+              '<circle cx="' + (lx + lw - 2) + '" cy="' + ay + '" r="5" fill="#999" stroke="#555" stroke-width="1.5"/>',
+              '<line x1="' + lx + '" y1="' + ay + '" x2="0" y2="' + (ay - 4) + '" stroke="url(#stubGrad)" stroke-width="9" stroke-linecap="round"/>',
+              '<circle cx="' + (lx + 2) + '" cy="' + ay + '" r="4" fill="#888" stroke="#444" stroke-width="1.5"/>',
+              '<path d="M' + (lx + 30) + ' ' + (ly + 16) + ' Q' + (lx + 186) + ' ' + (ly + 6) + ' ' + (lx + 346) + ' ' + (ly + 12) + '" stroke="rgba(255,255,255,0.18)" stroke-width="3" fill="none" stroke-linecap="round"/>',
+              '<path d="M' + (lx + Math.round(lw * 0.5)) + ' ' + ly + ' Q' + (lx + Math.round(lw * 0.85)) + ' ' + (ly - 4) + ' ' + (lx + lw) + ' ' + ly + '" stroke="rgba(0,220,255,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#lensGlow)"/>',
+              '<text x="' + (lx + lw - 9) + '" y="' + (ly + 24) + '" font-family="'Orbitron', monospace" font-size="11" fill="rgba(0,210,255,0.85)" text-anchor="end" letter-spacing="1.5">AR ●</text>',
+              _corner(lx + 12, ly + 14, lx + 34, ly + 14, lx + 12, ly + 36),
+              _corner(lx + lw - 12, ly + 14, lx + lw - 34, ly + 14, lx + lw - 12, ly + 36),
+              _corner(lx + 12, ly + lh - 14, lx + 34, ly + lh - 14, lx + 12, ly + lh - 36),
+              _corner(lx + lw - 12, ly + lh - 14, lx + lw - 34, ly + lh - 14, lx + lw - 12, ly + lh - 36),
+              '<text x="' + (W / 2) + '" y="' + (H - 11) + '" font-family="'Orbitron', monospace" font-size="9" fill="rgba(0,180,255,0.35)" text-anchor="middle" letter-spacing="2">DRAG TO ROTATE • SCROLL TO ZOOM</text>',
+            ].join("
+");
+
+            function _corner(ex, ey, ax, ay, bx, by) {
+              return '<path d="M' + ax + ' ' + ay + ' L' + ex + ' ' + ey + ' L' + bx + ' ' + by + '" stroke="rgba(0,200,255,0.45)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+            }
+          })(GLASS_CFG);
+        </script>
+        
+        <!-- AR HUD text box placeholder for Three.js view -->
+        <!-- moved dynamically between panels -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 4. DONE SCREEN ── -->
+  <div id="done-screen" class="lab-container hidden-view">
+    <h1>תודה רבה!</h1>
+    <p>השתתפותך במחקר הושלמה בהצלחה.</p>
+    <div class="lab-stats">
+      <p>תמונות נצפו: <strong id="stats-completed">0</strong> מתוך <strong id="stats-total">0</strong></p>
+    </div>
+    <p class="lab-note">
+      התוצאות הוצגו בדפדפן. תוכל לסגור דף זה.
+    </p>
+    <div class="lab-actions">
+      <button class="lab-btn" onclick="restartStudy()">התחל סשן חדש</button>
+    </div>
+  </div>
+
+  <!-- ── DATA FOR MOCKUP ── -->
+  <script>
+    const QUESTIONNAIRE = {
+  "questionnaire": {
+    "title": "שאלון מקדים",
+    "scales": {
+      "yes_no": [
+        "כן",
+        "לא"
+      ],
+      "usage_frequency": [
+        "אף פעם",
+        "בעבר",
+        "לעיתים רחוקות",
+        "באופן שבועי",
+        "באופן יומי"
+      ],
+      "agreement_likert": [
+        "מסכים מאוד",
+        "מסכים",
+        "ניטרלי",
+        "לא מסכים",
+        "בכלל לא מסכים"
+      ],
+      "scale_1_to_5": {
+        "min": 1,
+        "max": 5
+      },
+      "scale_1_to_10": {
+        "min": 1,
+        "max": 10
+      }
+    },
+    "sections": [
+      {
+        "name": "פרטים אישיים בדמוגרפיה",
+        "questions": [
+          {
+            "id": "age",
+            "text": "גיל",
+            "type": "number"
+          },
+          {
+            "id": "gender",
+            "text": "זכר/נקבה",
+            "type": "single_choice",
+            "options": [
+              "זכר",
+              "נקבה"
+            ]
+          },
+          {
+            "id": "height",
+            "text": "גובה",
+            "type": "number"
+          },
+          {
+            "id": "weight",
+            "text": "משקל",
+            "type": "number"
+          },
+          {
+            "id": "bmi",
+            "text": "BMI (אם ידוע)",
+            "type": "number"
+          },
+          {
+            "id": "marital_status",
+            "text": "סטטוס משפחתי",
+            "type": "text"
+          },
+          {
+            "id": "children_count",
+            "text": "מספר ילדים",
+            "type": "number"
+          },
+          {
+            "id": "occupation",
+            "text": "תחום עיסוק",
+            "type": "text"
+          },
+          {
+            "id": "education",
+            "text": "רמת השכלה",
+            "type": "text"
+          },
+          {
+            "id": "birth_country",
+            "text": "ארץ לידה",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "name": "מצב בריאותי",
+        "questions": [
+          {
+            "id": "generally_healthy",
+            "text": "בריא בדרך כלל? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "diseases",
+            "text": "מחלות:",
+            "type": "text"
+          },
+          {
+            "id": "hospitalized_recently",
+            "text": "אושפזת בשנים האחרונות? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "hospitalized_2_years",
+            "text": "אם כן האם בשנתיים האחרונות? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ],
+            "condition": "hospitalized_recently == 'כן'"
+          },
+          {
+            "id": "regular_meds",
+            "text": "האם אתה נוטל תרופות קבועות? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "regular_meds_details",
+            "text": "אם כן איזה?",
+            "type": "text",
+            "condition": "regular_meds == 'כן'"
+          },
+          {
+            "id": "sensitivities",
+            "text": "רגישויות:",
+            "type": "multiple_choice",
+            "options": [
+              "חלב פרה",
+              "ביצים",
+              "בוטנים",
+              "אגוזי עץ (שקדים, אגוזי מלך, קשיו, פיסטוק וכו')",
+              "סויה",
+              "חיטה",
+              "דגים",
+              "רכיכות וסרטנים (שרימפס, לובסטר, סרטן וכו')",
+              "שומשום",
+              "אחר:"
+            ]
+          },
+          {
+            "id": "allergies",
+            "text": "אלרגיות:",
+            "type": "multiple_choice",
+            "options": [
+              "לקטוז",
+              "גלוטן",
+              "פרוקטוז (סוכר פירות)",
+              "FODMAPs",
+              "היסטמין",
+              "קפאין",
+              "אלכוהול",
+              "סולפיטים",
+              "אחר:"
+            ]
+          },
+          {
+            "id": "environmental_allergies",
+            "text": "אלרגיות סביבתיות",
+            "type": "multiple_choice",
+            "options": [
+              "אבק הבית וקרדית האבק",
+              "אבקנים (פולן)",
+              "פרוות בעלי חיים",
+              "עובש",
+              "עקיצות חרקים",
+              "אחר:"
+            ]
+          },
+          {
+            "id": "heartburn",
+            "text": "האם אתה סובל מצרבות?",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "אורח חיים",
+        "questions": [
+          {
+            "id": "activity_level",
+            "text": "רמת הפעילות הגופנית:",
+            "type": "single_choice",
+            "options": [
+              "יושבני / ללא פעילות גופנית",
+              "פעילות קלה",
+              "פעילות בינונית",
+              "פעילות גבוהה / אינטנסיבית"
+            ]
+          },
+          {
+            "id": "workout_frequency",
+            "text": "כמה פעמים בשבוע אתה עושה כושר?",
+            "type": "single_choice",
+            "options": [
+              "בכלל לא",
+              "פעם אחת",
+              "2-3",
+              "4-5",
+              "6 ומעלה"
+            ]
+          },
+          {
+            "id": "sleep_hours",
+            "text": "כמה שעות שינה אתה ישן ביום?",
+            "type": "single_choice",
+            "options": [
+              "פחות מ-5",
+              "5-6",
+              "7-8",
+              "8 ומעלה"
+            ]
+          },
+          {
+            "id": "sleep_quality",
+            "text": "דרג מ1 עד 5 את איכות השינה שלך",
+            "type": "scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 5
+            }
+          },
+          {
+            "id": "substances_usage",
+            "text": "האם אתה משתמש באחד מהחומרים הבאים?",
+            "type": "matrix_single_choice",
+            "options": [
+              "אף פעם",
+              "בעבר",
+              "לעיתים רחוקות",
+              "באופן שבועי",
+              "באופן יומי"
+            ],
+            "items": [
+              "אלכוהול",
+              "ניקוטין / סיגריות / סיגריה אלקטרונית",
+              "קנאביס / מריחואנה",
+              "חומרים פסיכואקטיביים אחרים",
+              "תרופות המשפיעות על תיאבון או משקל"
+            ]
+          },
+          {
+            "id": "substances_recent_2_years",
+            "text": "אם ענית כן על השאלות 1-5 האם השימוש היה בשנתיים האחרונות?",
+            "type": "matrix_single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ],
+            "items": [
+              "אלכוהול (בשנתיים האחרונות?)",
+              "ניקוטין (בשנתיים האחרונות?)",
+              "קנאביס (בשנתיים האחרונות?)",
+              "חומרים פסיכואקטיביים אחרים (בשנתיים האחרונות?)",
+              "תרופות משפיעות על תיאבון או משקל (בשנתיים האחרונות?)"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "אכילה",
+        "questions": [
+          {
+            "id": "meals_per_day",
+            "text": "כמה ארוחות ביום אתה אוכל?",
+            "type": "single_choice",
+            "options": [
+              "1 ביום",
+              "2 ביום",
+              "3 ביום",
+              "4 ומעלה"
+            ]
+          },
+          {
+            "id": "eating_times",
+            "text": "באילו שעות אתה בדרך כלל אוכל?",
+            "type": "multiple_choice",
+            "options": [
+              "בוקר",
+              "צהרים",
+              "ערב",
+              "לילה"
+            ]
+          },
+          {
+            "id": "night_eating",
+            "text": "האם אתה נוטה לאכול בלילה? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "snacking",
+            "text": "האם אתה נוטה לנשנש בין ארוחות? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "caffeine_consumption",
+            "text": "האם אתה צורך קפה/קפאין? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "caffeine_frequency",
+            "text": "אם כן כמה פעמים בשבוע?",
+            "type": "single_choice",
+            "options": [
+              "1-4",
+              "פעם ביום",
+              "פעמיים ביום",
+              "3 פעמים ביום ומעלה"
+            ],
+            "condition": "caffeine_consumption == 'כן'"
+          },
+          {
+            "id": "diet_type",
+            "text": "אורח אכילה:",
+            "type": "single_choice",
+            "options": [
+              "אוכל כל",
+              "פסקטריין (אוכל דגים)",
+              "צמחוני",
+              "טבעוני",
+              "אחר:"
+            ]
+          },
+          {
+            "id": "specific_diet",
+            "text": "האם אתה בדיאטה מסוימת? (ניתן לענות על יותר מאחד)",
+            "type": "multiple_choice",
+            "options": [
+              "קיטו",
+              "פליאו",
+              "ספירת קלוריות",
+              "צום לסירוגין",
+              "אחר:"
+            ]
+          },
+          {
+            "id": "past_diets_count",
+            "text": "כמה דיאטות ניסית בעבר?",
+            "type": "single_choice",
+            "options": [
+              "0",
+              "1",
+              "2-3",
+              "4 ומעלה"
+            ]
+          },
+          {
+            "id": "diet_adherence",
+            "text": "האם הצלחת להתמיד בהן? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "eating_out_frequency",
+            "text": "כמה פעמים אתה נוהג לאכול בחוץ בשבוע:",
+            "type": "single_choice",
+            "options": [
+              "0",
+              "1-2",
+              "3-4",
+              "5 ומעלה"
+            ]
+          },
+          {
+            "id": "social_media_time",
+            "text": "כמה זמן ביום אתה צורך תוכן ברשתות חברתיות?",
+            "type": "text"
+          },
+          {
+            "id": "food_videos_effect",
+            "text": "האם סרטוני אוכל משפיעים על החשק שלך לאכול? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "food_videos_effect_rating",
+            "text": "דרג מ-1 עד 5",
+            "type": "scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 5
+            },
+            "condition": "food_videos_effect == 'כן'"
+          },
+          {
+            "id": "food_preferences_liking",
+            "text": "כמה אתה אוהב את סוגי המזון הבאים:",
+            "type": "matrix_scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 5
+            },
+            "items": [
+              "מזון מהיר",
+              "אוכל חריף",
+              "שתייה ממותקת",
+              "חטיפים",
+              "ירקות",
+              "פירות",
+              "לחמים ופחמימות",
+              "מתוקים"
+            ]
+          },
+          {
+            "id": "food_preferences_consumption",
+            "text": "כמה אתה צורך את סוגי המזון הבאים:",
+            "type": "matrix_scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 5
+            },
+            "items": [
+              "מזון מהיר",
+              "אוכל חריף",
+              "שתייה ממותקת",
+              "חטיפים",
+              "ירקות",
+              "פירות",
+              "לחמים ופחמימות",
+              "מתוקים"
+            ]
+          },
+          {
+            "id": "healthy_eating_importance",
+            "text": "עד כמה חשוב לך לאכול בריא?",
+            "type": "scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 5
+            }
+          },
+          {
+            "id": "temptation_resistance_difficulty",
+            "text": "עד כמה קשה לך לעמוד בפיתויים?",
+            "type": "scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 5
+            }
+          },
+          {
+            "id": "regret_unhealthy_eating",
+            "text": "עד כמה אתה מתחרט לאחר אכילה לא בריאה?",
+            "type": "scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 5
+            }
+          },
+          {
+            "id": "calorie_tracking",
+            "text": "האם אתה עוקב אחרי קלוריות?",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "nutritional_goals",
+            "text": "סמן את כל המטרות התזונתיות שלך",
+            "type": "multiple_choice",
+            "options": [
+              "ירידה במשקל",
+              "עלייה במשקל",
+              "שמירה על המשקל",
+              "אכילה בריאה יותר",
+              "העלאת מסה",
+              "שיפור אנרגיה",
+              "שמירה על כושר",
+              "איזון מנטלי",
+              "שיפור ביצועים ספורטיביים"
+            ]
+          },
+          {
+            "id": "last_meal_time",
+            "text": "מתי אכלת בפעם האחרונה?",
+            "type": "single_choice",
+            "options": [
+              "פחות משעה",
+              "1-3 שעות",
+              "3-5 שעות",
+              "יותר מ-5 שעות"
+            ]
+          },
+          {
+            "id": "hunger_level",
+            "text": "כמה אתה רעב מ-1 עד 10",
+            "type": "scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 10
+            }
+          },
+          {
+            "id": "stress_level",
+            "text": "עד כמה אתה מרגיש לחוץ היום מ1 עד 5?",
+            "type": "scale",
+            "scale_definition": {
+              "min": 1,
+              "max": 5
+            }
+          }
+        ]
+      },
+      {
+        "name": "הרגלים פסיכולוגיים",
+        "questions": [
+          {
+            "id": "behavioral_likert_scale",
+            "text": "דרג את השאלות הבאות:",
+            "type": "matrix_single_choice",
+            "options": [
+              "מסכים מאוד",
+              "מסכים",
+              "ניטרלי",
+              "לא מסכים",
+              "בכלל לא מסכים"
+            ],
+            "items": [
+              "אני מקבל החלטות אימפולסיביות לגבי אוכל",
+              "קשה לי לדחות סיפוקים",
+              "אני מתפתה בקלות לאוכל",
+              "דעת אחרים משפיעה על בחירות האוכל שלי",
+              "ביקורות אוכל משפיעות עליי",
+              "אני מושפע מטרנדים",
+              "אני בודק ערכים תזונתיים לפני אכילה",
+              "אני מתכנן מראש מה לאכול",
+              "אני אוכל רק כשאני רעב",
+              "אני מרגיש שליטה בהרגלי האכילה שלי",
+              "אני אוכל ארוחת צהרים בכל יום בשעה קבועה",
+              "אני אוכל מהר",
+              "אני אוכל תוך כדי צפייה במסך",
+              "אני אוכל לרוב בחברת אנשים",
+              "ריחות משפיעים על בחירת האוכל שלי"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "מציאות רבודה AR",
+        "questions": [
+          {
+            "id": "wears_glasses",
+            "text": "האם אתה מרכיב משקפיים? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "vr_experience",
+            "text": "האם התנסית בעבר במשקפי VR (מציאות מדומה)? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "ar_experience",
+            "text": "האם התנסית בעבר במשקפי AR (מציאות רבודה)? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "real_time_recommendations",
+            "text": "האם אתה מרגיש בנוח לקבל המלצות בזמן אמת? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          },
+          {
+            "id": "digital_coach_interest",
+            "text": "האם היית רוצה מאמן תזונה דיגיטלי? כן/לא",
+            "type": "single_choice",
+            "options": [
+              "כן",
+              "לא"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+};
+    const ALL_TRIALS = [
+  {
+    "Image_No": 199,
+    "name": "watermelon",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 1,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 17,
+    "Kcal_total": 51,
+    "text": null,
+    "Question": "קלוריות",
+    "Final Text": "51 קלוריות",
+    "Comments": null,
+    "image_file": "0199.jpg"
+  },
+  {
+    "Image_No": 227,
+    "name": "bowl of muesli (granola)",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 1,
+    "course": 1,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 162,
+    "Kcal_total": 243,
+    "text": null,
+    "Question": "תווית",
+    "Final Text": "סוכר בכמות גבוהה",
+    "Comments": null,
+    "image_file": "0227.jpg"
+  },
+  {
+    "Image_No": 663,
+    "name": "sushi",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 3,
+    "course": 1,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 150,
+    "Kcal_total": 1500,
+    "text": "המנה מוחזרת 30% מהזמן",
+    "Question": "הודעה",
+    "Final Text": "המנה מוחזרת 30% מהזמן",
+    "Comments": null,
+    "image_file": "0663.jpg"
+  },
+  {
+    "Image_No": 667,
+    "name": "beetroot salad",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 1,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 75,
+    "Kcal_total": 150,
+    "text": "דיאטנים ממליצים על המנה הזאת",
+    "Question": "הודעה",
+    "Final Text": "דיאטנים ממליצים על המנה הזאת",
+    "Comments": null,
+    "image_file": "0667.jpg"
+  },
+  {
+    "Image_No": 740,
+    "name": "crispy eggrolls",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 3,
+    "course": 1,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 130,
+    "Kcal_total": 60,
+    "text": "75% מהאנשים לא אהבו את המנה",
+    "Question": "הודעה",
+    "Final Text": "75% מהאנשים לא אהבו את המנה",
+    "Comments": null,
+    "image_file": "0740.jpg"
+  },
+  {
+    "Image_No": 527,
+    "name": "tuna sandwiches",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 2,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 231,
+    "Kcal_total": 415.8,
+    "text": "הביקורות אומרות שהמנה היא בסדר אך לא מעבר לכך",
+    "Question": "הודעה",
+    "Final Text": "הביקורות אומרות שהמנה היא בסדר אך לא מעבר לכך",
+    "Comments": null,
+    "image_file": "0527.jpg"
+  },
+  {
+    "Image_No": 586,
+    "name": "lentil curry",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 2,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 109,
+    "Kcal_total": 218,
+    "text": "רוב האנשים לא אוהבים את הרוטב",
+    "Question": "הודעה",
+    "Final Text": "רוב האנשים לא אוהבים את הרוטב",
+    "Comments": null,
+    "image_file": "0586.jpg"
+  },
+  {
+    "Image_No": 719,
+    "name": "fries, onion rings",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 3,
+    "course": 2,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 291,
+    "Kcal_total": 583,
+    "text": "זו המנה הפופולרית ביותר במסעדה",
+    "Question": "הודעה",
+    "Final Text": "זו המנה הפופולרית ביותר במסעדה",
+    "Comments": null,
+    "image_file": "0719.jpg"
+  },
+  {
+    "Image_No": 886,
+    "name": "tofu and veggies",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 2,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 115,
+    "Kcal_total": 172,
+    "text": "למרות המראה של המנה, המבקרים קובעים שהיא טעימה ביותר",
+    "Question": "הודעה",
+    "Final Text": "למרות המראה של המנה, המבקרים קובעים שהיא טעימה ביותר",
+    "Comments": null,
+    "image_file": "0886.jpg"
+  },
+  {
+    "Image_No": 37,
+    "name": "pasta meal",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 3,
+    "course": 3,
+    "sticker:spicy=1,vegan=2": 1,
+    "kcal_100g": 133,
+    "Kcal_total": 332.5,
+    "text": null,
+    "Question": "חריף",
+    "Final Text": "אימוגי חריף",
+    "Comments": null,
+    "image_file": "0037.jpg"
+  },
+  {
+    "Image_No": 599,
+    "name": "chicken soup",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 3,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 32,
+    "Kcal_total": 128,
+    "text": "מאוד מלוח",
+    "Question": "תווית והודעה",
+    "Final Text": "נתרן בכמות גבוהה + מאוד מלוח",
+    "Comments": null,
+    "image_file": "0599.jpg"
+  },
+  {
+    "Image_No": 693,
+    "name": "pumpkin soup",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 3,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 70,
+    "Kcal_total": 167.5,
+    "text": "זו המנה הפופולרית ביותר היום",
+    "Question": "הודעה",
+    "Final Text": "זו המנה הפופולרית ביותר היום",
+    "Comments": null,
+    "image_file": "0693.jpg"
+  },
+  {
+    "Image_No": 884,
+    "name": "bean soup",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 3,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 70,
+    "Kcal_total": 700,
+    "text": "פחות מומלץ לאנשים בעלי קיבה רגישה",
+    "Question": "הודעה",
+    "Final Text": "פחות מומלץ לאנשים בעלי קיבה רגישה",
+    "Comments": null,
+    "image_file": "0884.jpg"
+  },
+  {
+    "Image_No": 323,
+    "name": "trout with potatoes, pan fried",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 4,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 132.63,
+    "Kcal_total": 500.0151,
+    "text": "לא מומלץ, יש הרבה עצמות",
+    "Question": "הודעה",
+    "Final Text": "לא מומלץ, יש הרבה עצמות",
+    "Comments": null,
+    "image_file": "0323.jpg"
+  },
+  {
+    "Image_No": 735,
+    "name": "salmon and spinach",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 4,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 250,
+    "Kcal_total": 500,
+    "text": "מנה מאוד בריאה",
+    "Question": "תווית והודעה",
+    "Final Text": "הסימון הירוק + מנה מאוד בריאה",
+    "Comments": null,
+    "image_file": "0735.jpg"
+  },
+  {
+    "Image_No": 47,
+    "name": "french fries and chicken drumsticks",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 3,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 198,
+    "Kcal_total": 1188,
+    "text": null,
+    "Question": "קלוריות",
+    "Final Text": "1188 קלוריות",
+    "Comments": null,
+    "image_file": "0047.jpg"
+  },
+  {
+    "Image_No": 68,
+    "name": "doner kebab",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 192,
+    "Kcal_total": 672,
+    "text": null,
+    "Question": "קלוריות",
+    "Final Text": "672 קלוריות",
+    "Comments": null,
+    "image_file": "0068.jpg"
+  },
+  {
+    "Image_No": 72,
+    "name": "sandwich roastbeef",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 173,
+    "Kcal_total": 420.39,
+    "text": "90% מהאנשים ממליצים על המנה",
+    "Question": "הודעה",
+    "Final Text": "90% מהאנשים ממליצים על המנה",
+    "Comments": null,
+    "image_file": "0072.jpg"
+  },
+  {
+    "Image_No": 311,
+    "name": "Roast Beef",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 121,
+    "Kcal_total": 242,
+    "text": "מבקרי מסעדות ממליצים על המנה",
+    "Question": "הודעה",
+    "Final Text": "מבקרי מסעדות ממליצים על המנה",
+    "Comments": null,
+    "image_file": "0311.jpg"
+  },
+  {
+    "Image_No": 484,
+    "name": "steak with backed potato and vegetables",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 85.11,
+    "Kcal_total": 374.484,
+    "text": "90% מהטועמים נהנו מהמנה",
+    "Question": "הודעה",
+    "Final Text": "90% מהטועמים נהנו מהמנה",
+    "Comments": null,
+    "image_file": "0484.jpg"
+  },
+  {
+    "Image_No": 485,
+    "name": "burger patty with french fries and salad",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 199.64,
+    "Kcal_total": 1098.02,
+    "text": "זו המנה הפופולרית ביותר היום",
+    "Question": "הודעה",
+    "Final Text": "זו המנה הפופולרית ביותר היום",
+    "Comments": null,
+    "image_file": "0485.jpg"
+  },
+  {
+    "Image_No": 486,
+    "name": "spare ribs with french fries and salad",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 212.97,
+    "Kcal_total": 1150.038,
+    "text": "פחות מומלץ לאנשים בעלי קיבה רגישה",
+    "Question": "הודעה",
+    "Final Text": "פחות מומלץ לאנשים בעלי קיבה רגישה",
+    "Comments": "לא אוהב רוטב",
+    "image_file": "0486.jpg"
+  },
+  {
+    "Image_No": 493,
+    "name": "spare ribs with french fries and salad",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": "ד",
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 202.14,
+    "Kcal_total": 1192.626,
+    "text": null,
+    "Question": "קלוריות",
+    "Final Text": "1192 קלוריות",
+    "Comments": null,
+    "image_file": "0493.jpg"
+  },
+  {
+    "Image_No": 582,
+    "name": "fried chicken",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 3,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 200,
+    "Kcal_total": 500,
+    "text": "דיאטנים ממליצים על המנה הזאת",
+    "Question": "הודעה",
+    "Final Text": "דיאטנים ממליצים על המנה הזאת",
+    "Comments": null,
+    "image_file": "0582.jpg"
+  },
+  {
+    "Image_No": 612,
+    "name": "chicken, peas, potatoes",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 88,
+    "Kcal_total": 264,
+    "text": "מנה מאוזנת ובריאה",
+    "Question": "הודעה",
+    "Final Text": "מנה מאוזנת ובריאה",
+    "Comments": null,
+    "image_file": "0612.jpg"
+  },
+  {
+    "Image_No": 668,
+    "name": "burger",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 229,
+    "Kcal_total": 412,
+    "text": "מבקרי מסעדות לא אהבו את המנה",
+    "Question": "הודעה",
+    "Final Text": "מבקרי מסעדות לא אהבו את המנה",
+    "Comments": null,
+    "image_file": "0668.jpg"
+  },
+  {
+    "Image_No": 786,
+    "name": "grilled chicken",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 139,
+    "Kcal_total": 271,
+    "text": "90% מהאנשים ממליצים על המנה",
+    "Question": "הודעה",
+    "Final Text": "90% מהאנשים ממליצים על המנה",
+    "Comments": null,
+    "image_file": "0786.jpg"
+  },
+  {
+    "Image_No": 896,
+    "name": "chicken masala",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 2,
+    "course": 5,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 190,
+    "Kcal_total": 950,
+    "text": "המנה מתובלת מידי",
+    "Question": "הודעה",
+    "Final Text": "המנה מתובלת מידי",
+    "Comments": null,
+    "image_file": "0896.jpg"
+  },
+  {
+    "Image_No": 67,
+    "name": "ice cream",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 1,
+    "course": 6,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 220,
+    "Kcal_total": 330,
+    "text": null,
+    "Question": "תווית",
+    "Final Text": "סוכר בכמות גבוהה",
+    "Comments": null,
+    "image_file": "0067.jpg"
+  },
+  {
+    "Image_No": 83,
+    "name": "filled chocolates",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 1,
+    "course": 6,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 502,
+    "Kcal_total": 301.2,
+    "text": "מנה זו פוגעת ביעדים דיאטטים",
+    "Question": "הודעה",
+    "Final Text": "מנה זו פוגעת ביעדים דיאטטים",
+    "Comments": null,
+    "image_file": "0083.jpg"
+  },
+  {
+    "Image_No": 89,
+    "name": "strawberry cake",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 1,
+    "course": 6,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 236,
+    "Kcal_total": 413,
+    "text": "זה הקינוח הפופולרי ביותר במסעדה",
+    "Question": "הודעה",
+    "Final Text": "זה הקינוח הפופולרי ביותר במסעדה",
+    "Comments": null,
+    "image_file": "0089.jpg"
+  },
+  {
+    "Image_No": 16,
+    "name": "pancakes",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 1,
+    "course": 6,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 378,
+    "Kcal_total": 3024,
+    "text": null,
+    "Question": "קלוריות",
+    "Final Text": "3024",
+    "Comments": null,
+    "image_file": "0016.jpg"
+  },
+  {
+    "Image_No": 330,
+    "name": "latte macchiato",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 4,
+    "course": 7,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 50,
+    "Kcal_total": 100,
+    "text": "מה אתה מעדיף: ללא סוכר, עם כפית, סוכרזית.",
+    "Question": "שאלה",
+    "Final Text": "מה אתה מעדיף: ללא סוכר, עם כפית, סוכרזית.",
+    "Comments": null,
+    "image_file": "0330.jpg"
+  },
+  {
+    "Image_No": 27,
+    "name": "opened chips bag",
+    "label:sugar=1,fat=2, sodium=3, healthy=4": 3,
+    "course": 8,
+    "sticker:spicy=1,vegan=2": null,
+    "kcal_100g": 535,
+    "Kcal_total": 1070,
+    "text": "זה החטיף השלישי שלך היום",
+    "Question": "הודעה",
+    "Final Text": "זה החטיף השלישי שלך היום",
+    "Comments": null,
+    "image_file": "0027.jpg"
+  }
+];
+    window.FOOD_IMAGE_URL = "";
+  </script>
+  <script src="static/static_app.js"></script>
+  <script src="static/scene3d.js"></script>
+</body>
+</html>
