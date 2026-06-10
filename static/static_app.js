@@ -18,7 +18,7 @@
   // DOM elements
   const welcomeScreen = document.getElementById("welcome-screen");
   const questionnaireScreen = document.getElementById("questionnaire-screen");
-  const arViewScreen = document.getElementById("ar-view-screen");
+  const arViewScreen = document.getElementById("ar-screen");
   const doneScreen = document.getElementById("done-screen");
 
   const qProgressLabel = document.getElementById("q-progress-label");

@@ -114,7 +114,7 @@ def build():
   </div>
 
   <!-- ── 3. AR VIEW SCREEN ── -->
-  <div id="ar-view-screen" class="ar-split-screen hide-3d hidden-view" style="direction: ltr;">
+  <div id="ar-screen" class="ar-split-screen hide-3d hidden-view" style="direction: ltr;">
     
     <!-- LEFT PANEL -->
     <div class="ar-left-panel">
